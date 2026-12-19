@@ -61,9 +61,9 @@ test_that("taxatree_plotkey works as expected", {
 })
 
 test_that("decreasing node_sort orders taxa by prevalence", {
-  ranked <- tax_prepend_ranks(ps)
-  original <- taxatree_plotkey(ranked)$data
-  sorted <- taxatree_plotkey(ranked, node_sort = "decreasing")$data
+  ps_with_rank_prefixes <- tax_prepend_ranks(ps)
+  original <- taxatree_plotkey(ps_with_rank_prefixes)$data
+  sorted <- taxatree_plotkey(ps_with_rank_prefixes, node_sort = "decreasing")$data
 
   expect_setequal(sorted$taxon, original$taxon)
   original_rows <- match(sorted$taxon, original$taxon)
