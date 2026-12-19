@@ -577,8 +577,8 @@ shao4d_perm <- shao4d %>%
     n_processes = 1
   )
 #> Dropping samples with missings: 15
-#> 2026-12-19 08:56:56.743749 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-19 08:56:57.055374 - Finished PERMANOVA
+#> 2026-12-19 09:17:33.655894 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 09:17:34.152287 - Finished PERMANOVA
 
 shao4d_perm %>% perm_get()
 #> Permutation test for adonis under reduced model
@@ -669,11 +669,11 @@ shao4d_treeStats <- shao4d_prev10 %>%
   taxatree_models2stats(.keep_models = TRUE) %>%
   # adjust the p values for multiple testing, within each rank
   taxatree_stats_p_adjust(method = "fdr", grouping = "rank")
-#> 2026-12-19 08:56:57.310958 - modelling at rank: phylum
-#> 2026-12-19 08:56:57.404147 - modelling at rank: class
-#> 2026-12-19 08:56:57.522841 - modelling at rank: order
-#> 2026-12-19 08:56:57.690184 - modelling at rank: family
-#> 2026-12-19 08:56:57.884601 - modelling at rank: genus
+#> 2026-12-19 09:17:34.559534 - modelling at rank: phylum
+#> 2026-12-19 09:17:34.709498 - modelling at rank: class
+#> 2026-12-19 09:17:34.906509 - modelling at rank: order
+#> 2026-12-19 09:17:35.177808 - modelling at rank: family
+#> 2026-12-19 09:17:35.490589 - modelling at rank: genus
 ```
 
 ``` r
@@ -1239,7 +1239,7 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. .. $ title: Factor w/ 1 level "Csection": 1
 #>  .. .. - attr(*, "class")= chr "gg"
 #>   ..@ meta       : list()
-#>   ..@ plot_env   : <environment: 0x55ea775b89e0>
+#>   ..@ plot_env   : <environment: 0x5569409f21e0>
 ```
 
 ``` r
