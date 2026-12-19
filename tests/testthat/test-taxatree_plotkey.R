@@ -1,11 +1,11 @@
+data("shao19")
+
+ps <- shao19 %>%
+  ps_filter(dplyr::row_number() <= 15, .keep_all_taxa = TRUE) %>%
+  tax_filter(min_prevalence = 6)
+
 test_that("taxatree_plotkey works as expected", {
   withr::local_options(cli.unicode = TRUE)
-  data("shao19")
-
-  ps <- shao19 %>%
-    ps_filter(dplyr::row_number() <= 15, .keep_all_taxa = TRUE) %>%
-    tax_filter(min_prevalence = 6)
-
   # plot non-circular ggrepel labels without warnings
   expect_silent(
     tax_prepend_ranks(ps) %>% taxatree_plotkey(circular = FALSE, rank != "species")
@@ -14,17 +14,6 @@ test_that("taxatree_plotkey works as expected", {
   expect_silent(
     tax_prepend_ranks(ps) %>% taxatree_plotkey(rank != "species")
   )
-
-  # check node sorting works
-  expect_setequal(
-    taxatree_plotkey(tax_prepend_ranks(ps), node_sort = "decreasing")$data$taxon,
-    taxatree_plotkey(tax_prepend_ranks(ps))$data$taxon
-  )
-  expect_failure(expect_equal(
-    taxatree_plotkey(tax_prepend_ranks(ps), node_sort = "decreasing")$data$taxon,
-    taxatree_plotkey(tax_prepend_ranks(ps))$data$taxon,
-    ignore_attr = TRUE
-  ))
 
   # draw circular key without labels (calculate labels though)
   unlabeledKey <- tax_prepend_ranks(ps) %>%
@@ -71,44 +60,18 @@ test_that("taxatree_plotkey works as expected", {
   expect_snapshot(attr(unlabeledKey_rect$data, "graph"))
 })
 
-test_that("taxatree_plotkey can sort nodes", {
-  data("shao19")
+test_that("decreasing node_sort orders taxa by prevalence", {
+  ps_with_rank_prefixes <- tax_prepend_ranks(ps)
+  original <- taxatree_plotkey(ps_with_rank_prefixes)$data
+  sorted <- taxatree_plotkey(ps_with_rank_prefixes, node_sort = "decreasing")$data
 
-  ps <- shao19 %>%
-    ps_filter(dplyr::row_number() <= 15, .keep_all_taxa = TRUE) %>%
-    tax_filter(min_prevalence = 6)
-
-  psX <- ps %>%
-    taxatree_models(
-      ranks = c("class", "genus"), variables = "birth_mode", verbose = FALSE
-    ) %>%
-    taxatree_models2stats()
-
-  expect_s3_class(k <- taxatree_plotkey(psX, drop_ranks = TRUE), "ggplot")
-  expect_s3_class(p <- taxatree_plots(psX, drop_ranks = TRUE)[[1]], "ggplot")
-  expect_equal(p$data$taxon, k$data$taxon)
-  expect_equal(p$data$x, k$data$x)
-  expect_equal(p$data$y, k$data$y)
-
-  ps1 <- psX %>%
-    taxatree_models(ranks = "genus", variables = "birth_mode", verbose = FALSE) %>%
-    taxatree_models2stats()
-
-  expect_s3_class(k1 <- taxatree_plotkey(ps1, circular = FALSE), "ggplot")
-  expect_s3_class(p1 <- taxatree_plots(ps1, circular = FALSE)[[1]], "ggplot")
-  expect_equal(p1$data$taxon, k1$data$taxon)
-  expect_equal(p1$data$x, k1$data$x)
-  expect_equal(p1$data$y, k1$data$y)
+  expect_setequal(sorted$taxon, original$taxon)
+  original_rows <- match(sorted$taxon, original$taxon)
+  expect_equal(sorted$prevalence, original$prevalence[original_rows])
+  expect_equal(sorted$prevalence, sort(original$prevalence, decreasing = TRUE))
 })
 
-
-test_that("taxatree_plotkey can drop ranks", {
-  data("shao19")
-
-  ps <- shao19 %>%
-    ps_filter(dplyr::row_number() <= 15, .keep_all_taxa = TRUE) %>%
-    tax_filter(min_prevalence = 6)
-
+test_that("plot keys match model plot layouts for one or more fitted ranks", {
   psX <- ps %>%
     taxatree_models(
       ranks = c("class", "genus"), variables = "birth_mode", verbose = FALSE
@@ -121,24 +84,24 @@ test_that("taxatree_plotkey can drop ranks", {
   expect_equal(p$data$x, k$data$x)
   expect_equal(p$data$y, k$data$y)
 
+  # The tree can add a root above the taxonomic ranks.
+  full_key <- taxatree_plotkey(psX, drop_ranks = FALSE)
+  expect_setequal(setdiff(k$data$rank, "root"), c("class", "genus"))
+  expect_setequal(setdiff(full_key$data$rank, "root"), phyloseq::rank_names(ps))
+
   ps1 <- psX %>%
     taxatree_models(ranks = "genus", variables = "birth_mode", verbose = FALSE) %>%
     taxatree_models2stats()
 
   expect_s3_class(k1 <- taxatree_plotkey(ps1, circular = FALSE), "ggplot")
   expect_s3_class(p1 <- taxatree_plots(ps1, circular = FALSE)[[1]], "ggplot")
+  expect_setequal(setdiff(k1$data$rank, "root"), "genus")
   expect_equal(p1$data$taxon, k1$data$taxon)
   expect_equal(p1$data$x, k1$data$x)
   expect_equal(p1$data$y, k1$data$y)
 })
 
 test_that("taxatree_label and plot_labels allows multiple rounds of custom labels", {
-  data("shao19")
-
-  ps <- shao19 %>%
-    ps_filter(dplyr::row_number() <= 15, .keep_all_taxa = TRUE) %>%
-    tax_filter(min_prevalence = 6)
-
   expect_silent(
     pMulti <- ps %>%
       tax_prepend_ranks() %>%
