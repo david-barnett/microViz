@@ -38,7 +38,6 @@ p1 <- ibd_ord %>%
   stat_chull(mapping = aes(colour = ibd, fill = ibd), alpha = 0.1)
 
 test_that("ord_labels/tax_vec_style help page example stays the same", {
-  skip_if(packageVersion("ggplot2") < "3.4.0")
   vdiffr::expect_doppelganger("unconstrained rotated labels", fig = p1)
 })
 
@@ -90,6 +89,5 @@ p2 <- ibd %>%
 
 
 test_that("ordination vignette custom constrained plot stays the same", {
-  skip_if(packageVersion("ggplot2") < "3.4.0")
   vdiffr::expect_doppelganger("constrained custom labels", fig = p2)
 })

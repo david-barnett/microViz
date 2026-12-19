@@ -90,7 +90,6 @@ test_that("comp_barplot doesn't change", {
   ))
 
   # vdiffr visual test
-  skip_if(packageVersion("ggplot2") < "3.4.0") # stroke-linecap changed from square to butt
   vdiffr::expect_doppelganger(title = "comp_barplot", fig = p)
 })
 

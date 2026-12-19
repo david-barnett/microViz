@@ -4,17 +4,13 @@ test_that("ps_otu2samdat works as expected", {
   varnames <- phyloseq::sample_variables(shao19)
   # quickly check nothing relevant changed before next checks
   expect_equal(taxnames[1:2], c("Escherichia coli", "Bacteroides caccae"))
-  expect_identical(
-    tail(phyloseq::sample_variables(ps_otu2samdat(shao19, taxa = 1:2)), n = 2),
-    expected = taxnames[1:2]
+  copied <- ps_otu2samdat(shao19, taxa = 1:2)
+  expect_identical(phyloseq::sample_variables(copied), c(varnames, taxnames[1:2]))
+  expect_equal(
+    as.matrix(samdatAsDataframe(copied)[, taxnames[1:2]]),
+    as(otu_get(shao19, taxa = 1:2), "matrix")
   )
-  expect_identical(
-    tail(phyloseq::sample_variables(ps_otu2samdat(shao19, taxa = 1:2)), n = 2),
-    expected = taxnames[1:2]
-  )
-  expect_identical(
-    ps_otu2samdat(shao19, taxa = 1:2), ps_otu2samdat(shao19, taxa = taxnames[1:2])
-  )
+  expect_identical(copied, ps_otu2samdat(shao19, taxa = taxnames[1:2]))
   expect_error(
     object = ps_otu2samdat(shao19, taxa = 5000), regexp = "Invalid taxa selection"
   )
