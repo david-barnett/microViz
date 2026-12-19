@@ -321,11 +321,11 @@ lm_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.1 --> min 7/67 samples.
-#> 2026-12-19 07:10:03.859767 - modelling at rank: Phylum
-#> 2026-12-19 07:10:03.948362 - modelling at rank: Class
-#> 2026-12-19 07:10:04.089499 - modelling at rank: Order
-#> 2026-12-19 07:10:04.248073 - modelling at rank: Family
-#> 2026-12-19 07:10:04.530603 - modelling at rank: Genus
+#> 2026-12-19 08:55:38.070621 - modelling at rank: Phylum
+#> 2026-12-19 08:55:38.156933 - modelling at rank: Class
+#> 2026-12-19 08:55:38.299724 - modelling at rank: Order
+#> 2026-12-19 08:55:38.454628 - modelling at rank: Family
+#> 2026-12-19 08:55:38.729775 - modelling at rank: Genus
 ```
 
 Why filter the taxa? *It’s less likely that we are interested in rare
@@ -787,10 +787,10 @@ bb_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.3 --> min 21/67 samples.
-#> 2026-12-19 07:10:21.221922 - modelling at rank: Phylum
-#> 2026-12-19 07:10:21.286868 - modelling at rank: Class
-#> 2026-12-19 07:10:21.393885 - modelling at rank: Order
-#> 2026-12-19 07:10:21.493452 - modelling at rank: Family
+#> 2026-12-19 08:55:55.668012 - modelling at rank: Phylum
+#> 2026-12-19 08:55:55.750605 - modelling at rank: Class
+#> 2026-12-19 08:55:55.839833 - modelling at rank: Order
+#> 2026-12-19 08:55:55.95935 - modelling at rank: Family
 bb_models
 #> psExtra object - a phyloseq object with extra slots:
 #> 
