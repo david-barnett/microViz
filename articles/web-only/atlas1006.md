@@ -237,8 +237,8 @@ ps %>%
 #> Dropping samples with missings: 17
 #> weight has NAs: 15
 #> female has NAs: 2
-#> 2026-12-19 11:53:03.583347 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-19 11:53:06.95616 - Finished PERMANOVA
+#> 2026-12-19 13:04:27.5496 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 13:04:29.942989 - Finished PERMANOVA
 #> psExtra object - a phyloseq object with extra slots:
 #> 
 #> phyloseq-class experiment-level object
@@ -393,10 +393,10 @@ tt_models <- ps %>%
     type = "bbdml", verbose = "max"
   )
 #> Proportional min_prevalence given: 0.05 --> min 41/801 samples.
-#> 2026-12-19 11:53:10.173384 - modelling at rank: Phylum
+#> 2026-12-19 13:04:32.402316 - modelling at rank: Phylum
 #> Warning in do.call(fun, list(txt)): 2 / 801 values are NA in female
 #> Warning in do.call(fun, list(txt)): 15 / 801 values are NA in wt_scaled
-#> 2026-12-19 11:53:12.829363 - modelling at rank: Family
+#> 2026-12-19 13:04:34.641082 - modelling at rank: Family
 #> Warning in do.call(fun, list(txt)): 2 / 801 values are NA in female
 #> Warning in do.call(fun, list(txt)): 15 / 801 values are NA in wt_scaled
 tt_stats <- taxatree_models2stats(tt_models, param = "mu")
