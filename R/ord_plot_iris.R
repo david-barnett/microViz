@@ -21,7 +21,7 @@
 #' ('list' returns separate plots in a list, 'above'/'below' uses patchwork to pair plots together into one)
 #' @param palette colour palette
 #' @param anno_colour name of sample_data variable to use for colouring geom_segment annotation ring
-#' @param anno_colour_style list of further arguments passed to geom_segment e.g. size
+#' @param anno_colour_style list of further arguments passed to geom_segment e.g. linewidth
 #' @param anno_binary name(s) of binary sample_data variable(s) (levels T/F or 1/0) to use for filtered geom_point annotation ring(s) (annotates at TRUE values)
 #' @param anno_binary_style list of further arguments passed to geom_point e.g. colour, size, y, etc.
 #' @param keep_all_vars slows down processing but is required for any post-hoc plot customisation options
@@ -72,7 +72,7 @@
 #'   tax_level = "Genus",
 #'   n_taxa = 10,
 #'   anno_colour = "nationality",
-#'   anno_colour_style = list(size = 3),
+#'   anno_colour_style = list(linewidth = 3),
 #'   anno_binary = "female",
 #'   anno_binary_style = list(shape = "F", size = 2.5),
 #'   taxon_renamer = tax_renamer
@@ -89,7 +89,7 @@
 #'     tax_level = "Genus",
 #'     n_taxa = 10,
 #'     anno_colour = "nationality",
-#'     anno_colour_style = list(size = 3),
+#'     anno_colour_style = list(linewidth = 3),
 #'     anno_binary = "female",
 #'     anno_binary_style = list(shape = "F", size = 2.5),
 #'     taxon_renamer = tax_renamer,
@@ -240,9 +240,7 @@ ord_plot_iris <- function(data,
     ac_args <- list(y = 1.05, yend = 1.10, mapping = ggplot2::aes(
       xend = .data[["SAMPLE"]], colour = .data[[anno_colour]]
     ))
-    # set appropriate linewidth/size arg, dependent on ggplot2 version
-    oldGG <- isTRUE(utils::packageVersion("ggplot2") < "3.4.0")
-    if (oldGG) ac_args[["size"]] <- 1 else ac_args[["linewidth"]] <- 1
+    ac_args[["linewidth"]] <- 1
 
     # overwrite defaults and add any other args
     ac_args[names(anno_colour_style)] <- anno_colour_style

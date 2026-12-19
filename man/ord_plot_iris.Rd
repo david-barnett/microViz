@@ -40,7 +40,7 @@ ord_plot_iris(
 
 \item{anno_colour}{name of sample_data variable to use for colouring geom_segment annotation ring}
 
-\item{anno_colour_style}{list of further arguments passed to geom_segment e.g. size}
+\item{anno_colour_style}{list of further arguments passed to geom_segment e.g. linewidth}
 
 \item{anno_binary}{name(s) of binary sample_data variable(s) (levels T/F or 1/0) to use for filtered geom_point annotation ring(s) (annotates at TRUE values)}
 
@@ -126,7 +126,7 @@ ord_plot_iris(
   tax_level = "Genus",
   n_taxa = 10,
   anno_colour = "nationality",
-  anno_colour_style = list(size = 3),
+  anno_colour_style = list(linewidth = 3),
   anno_binary = "female",
   anno_binary_style = list(shape = "F", size = 2.5),
   taxon_renamer = tax_renamer
@@ -143,7 +143,7 @@ if (interactive()) {
     tax_level = "Genus",
     n_taxa = 10,
     anno_colour = "nationality",
-    anno_colour_style = list(size = 3),
+    anno_colour_style = list(linewidth = 3),
     anno_binary = "female",
     anno_binary_style = list(shape = "F", size = 2.5),
     taxon_renamer = tax_renamer,

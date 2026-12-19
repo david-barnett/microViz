@@ -317,13 +317,9 @@ taxatree_plotCircles <- function(p, layout) {
   for (r in radii) {
     x <- 0 + r * cos(seq(from = 0, to = 2 * pi, length.out = 100))
     y <- 0 + r * sin(seq(from = 0, to = 2 * pi, length.out = 100))
-    cl <- "grey80"
-    if (utils::packageVersion("ggplot2") < "3.4.0") {
-      a <- ggplot2::annotate("path", x = x, y = y, color = cl, size = 0.1)
-    } else {
-      a <- ggplot2::annotate("path", x = x, y = y, color = cl, linewidth = 0.1)
-    }
-    p <- p + a
+    p <- p + ggplot2::annotate(
+      "path", x = x, y = y, color = "grey80", linewidth = 0.1
+    )
   }
   return(p)
 }

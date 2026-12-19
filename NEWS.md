@@ -1,3 +1,8 @@
+# microViz 0.13.3
+
+- Docs: `ord_plot_iris()` examples now use `linewidth` so the colour annotation ring has the requested line width. Removed obsolete `size` alternatives from the `add_paths()` examples.
+- Maintenance: removed plotting code for ggplot2 versions before 3.4.0. The ordination arrow helpers still accept `size` with a warning (#229).
+
 # microViz 0.13.2
 
 - Fix: `ord_plot()` axis-label percentages now use the total variance from vegan's `sumev` attribute when the ordination provides it (e.g. truncated PCA from other packages). No change for ordinations made by `ord_calc()`. (thanks @erikrikarddaniel, #223)
