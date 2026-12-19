@@ -284,7 +284,7 @@ devtools::session_info()
 #>  Matrix         1.7-6    2026-07-25 [3] CRAN (R 4.6.2)
 #>  memoise        2.0.1    2021-11-26 [1] RSPM
 #>  mgcv           1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
-#>  microViz     * 0.13.2   2026-12-19 [1] local
+#>  microViz     * 0.13.3   2026-12-19 [1] local
 #>  multtest       2.68.0   2026-04-28 [1] Bioconduc~
 #>  nlme           3.1-171  2026-09-01 [3] CRAN (R 4.6.2)
 #>  otel           0.3.0    2026-11-07 [1] RSPM

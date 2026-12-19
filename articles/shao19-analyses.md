@@ -14,7 +14,7 @@ library(phyloseq)
 library(ggplot2)
 library(patchwork) # for combining multiple plots
 library(microViz)
-#> microViz version 0.13.2 - Copyright (C) 2021-2026 David Barnett
+#> microViz version 0.13.3 - Copyright (C) 2021-2026 David Barnett
 #> ! Website: https://david-barnett.github.io/microViz
 #> ✔ Useful?  For citation details, run: `citation("microViz")`
 #> ✖ Silence? `suppressPackageStartupMessages(library(microViz))`
@@ -577,8 +577,8 @@ shao4d_perm <- shao4d %>%
     n_processes = 1
   )
 #> Dropping samples with missings: 15
-#> 2026-12-19 09:17:33.655894 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-19 09:17:34.152287 - Finished PERMANOVA
+#> 2026-12-19 11:57:45.941409 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 11:57:46.377697 - Finished PERMANOVA
 
 shao4d_perm %>% perm_get()
 #> Permutation test for adonis under reduced model
@@ -669,11 +669,11 @@ shao4d_treeStats <- shao4d_prev10 %>%
   taxatree_models2stats(.keep_models = TRUE) %>%
   # adjust the p values for multiple testing, within each rank
   taxatree_stats_p_adjust(method = "fdr", grouping = "rank")
-#> 2026-12-19 09:17:34.559534 - modelling at rank: phylum
-#> 2026-12-19 09:17:34.709498 - modelling at rank: class
-#> 2026-12-19 09:17:34.906509 - modelling at rank: order
-#> 2026-12-19 09:17:35.177808 - modelling at rank: family
-#> 2026-12-19 09:17:35.490589 - modelling at rank: genus
+#> 2026-12-19 11:57:46.721701 - modelling at rank: phylum
+#> 2026-12-19 11:57:46.85026 - modelling at rank: class
+#> 2026-12-19 11:57:47.014817 - modelling at rank: order
+#> 2026-12-19 11:57:47.242544 - modelling at rank: family
+#> 2026-12-19 11:57:47.514806 - modelling at rank: genus
 ```
 
 ``` r
@@ -1239,7 +1239,7 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. .. $ title: Factor w/ 1 level "Csection": 1
 #>  .. .. - attr(*, "class")= chr "gg"
 #>   ..@ meta       : list()
-#>   ..@ plot_env   : <environment: 0x5569409f21e0>
+#>   ..@ plot_env   : <environment: 0x55d3add04a58>
 ```
 
 ``` r
@@ -1436,7 +1436,7 @@ devtools::session_info()
 #>  memoise          2.0.1    2021-11-26 [1] RSPM
 #>  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome       1.34.0   2026-04-28 [1] Bioconduc~
-#>  microViz       * 0.13.2   2026-12-19 [1] local
+#>  microViz       * 0.13.3   2026-12-19 [1] local
 #>  multtest         2.68.0   2026-04-28 [1] Bioconduc~
 #>  nlme             3.1-171  2026-09-01 [3] CRAN (R 4.6.2)
 #>  otel             0.3.0    2026-11-07 [1] RSPM

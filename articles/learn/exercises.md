@@ -1347,9 +1347,9 @@ shao4 %>%
   perm_get()
 ```
 
-    ## 2026-12-19 09:13:52.202525 - Starting PERMANOVA with 99 perms with 1 processes
+    ## 2026-12-19 11:54:33.309796 - Starting PERMANOVA with 99 perms with 1 processes
 
-    ## 2026-12-19 09:13:52.275171 - Finished PERMANOVA
+    ## 2026-12-19 11:54:33.368918 - Finished PERMANOVA
 
     ## Permutation test for adonis under reduced model
     ## Marginal effects of terms
@@ -1404,9 +1404,9 @@ shao4 %>%
 
     ## Dropping samples with missings: 15
 
-    ## 2026-12-19 09:13:52.511729 - Starting PERMANOVA with 99 perms with 1 processes
+    ## 2026-12-19 11:54:33.562437 - Starting PERMANOVA with 99 perms with 1 processes
 
-    ## 2026-12-19 09:13:53.190306 - Finished PERMANOVA
+    ## 2026-12-19 11:54:34.167348 - Finished PERMANOVA
 
     ## Permutation test for adonis under reduced model
     ## Marginal effects of terms
@@ -1763,20 +1763,8 @@ iris <- shao4 %>%
   ord_plot_iris(
     tax_level = "genus", n_taxa = 12, other = "Other",
     anno_colour = "birth_mode",
-    anno_colour_style = list(alpha = 0.6, size = 0.6, show.legend = FALSE)
+    anno_colour_style = list(alpha = 0.6, linewidth = 0.6, show.legend = FALSE)
   )
-```
-
-    ## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-    ## ℹ Please use `linewidth` instead.
-    ## ℹ The deprecated feature was likely used in the microViz package.
-    ##   Please report the issue to the authors.
-    ## This warning is displayed once per session.
-    ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-    ## generated.
-
-``` r
-
 iris
 ```
 
@@ -2043,33 +2031,33 @@ shaoModels <- shao4 %>%
 
     ## Proportional min_prevalence given: 0.1 --> min 31/306 samples.
 
-    ## 2026-12-19 09:14:16.523765 - modelling at rank: phylum
+    ## 2026-12-19 11:54:54.445916 - modelling at rank: phylum
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
 
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 09:14:16.663869 - modelling at rank: class
+    ## 2026-12-19 11:54:54.550119 - modelling at rank: class
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 09:14:16.855161 - modelling at rank: order
+    ## 2026-12-19 11:54:54.703584 - modelling at rank: order
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 09:14:17.088876 - modelling at rank: family
+    ## 2026-12-19 11:54:54.890753 - modelling at rank: family
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 09:14:17.374073 - modelling at rank: genus
+    ## 2026-12-19 11:54:55.111253 - modelling at rank: genus
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 09:14:17.708998 - modelling at rank: species
+    ## 2026-12-19 11:54:55.375383 - modelling at rank: species
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
@@ -2332,7 +2320,7 @@ devtools::session_info()
     ##  memoise          2.0.1    2021-11-26 [1] RSPM
     ##  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
     ##  microbiome       1.34.0   2026-04-28 [1] Bioconduc~
-    ##  microViz       * 0.13.2   2026-12-19 [1] local
+    ##  microViz       * 0.13.3   2026-12-19 [1] local
     ##  mime             0.13     2025-03-17 [1] RSPM
     ##  multtest         2.68.0   2026-04-28 [1] Bioconduc~
     ##  nlme             3.1-171  2026-09-01 [3] CRAN (R 4.6.2)

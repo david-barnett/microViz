@@ -65,7 +65,6 @@ dietswap %>%
   add_paths(
     id_var = "subject", id_values = c("azl", "byn"),
     mapping = aes(colour = timepoint), linewidth = 1.5
-    # size = 1.5 # size instead of linewidth in older ggplot2 versions
   )
 
 
@@ -78,7 +77,6 @@ dietswap %>%
   add_paths(
     id_var = "subject", id_values = c("azl", "byn"),
     mapping = aes(colour = timepoint), linewidth = 1.5
-    # size = 1.5 # size instead of linewidth in older ggplot2 versions
   ) +
   ggtitle("WRONG PATH ORDER", "use ps_arrange first!")
 ```

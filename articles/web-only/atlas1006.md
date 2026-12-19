@@ -237,8 +237,8 @@ ps %>%
 #> Dropping samples with missings: 17
 #> weight has NAs: 15
 #> female has NAs: 2
-#> 2026-12-19 09:12:05.3681 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-19 09:12:09.660746 - Finished PERMANOVA
+#> 2026-12-19 11:53:03.583347 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 11:53:06.95616 - Finished PERMANOVA
 #> psExtra object - a phyloseq object with extra slots:
 #> 
 #> phyloseq-class experiment-level object
@@ -393,10 +393,10 @@ tt_models <- ps %>%
     type = "bbdml", verbose = "max"
   )
 #> Proportional min_prevalence given: 0.05 --> min 41/801 samples.
-#> 2026-12-19 09:12:13.575189 - modelling at rank: Phylum
+#> 2026-12-19 11:53:10.173384 - modelling at rank: Phylum
 #> Warning in do.call(fun, list(txt)): 2 / 801 values are NA in female
 #> Warning in do.call(fun, list(txt)): 15 / 801 values are NA in wt_scaled
-#> 2026-12-19 09:12:17.108546 - modelling at rank: Family
+#> 2026-12-19 11:53:12.829363 - modelling at rank: Family
 #> Warning in do.call(fun, list(txt)): 2 / 801 values are NA in female
 #> Warning in do.call(fun, list(txt)): 15 / 801 values are NA in wt_scaled
 tt_stats <- taxatree_models2stats(tt_models, param = "mu")
@@ -525,7 +525,7 @@ devtools::session_info()
 #>  memoise              2.0.1         2021-11-26 [1] RSPM
 #>  mgcv                 1.9-4         2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome         * 1.34.0        2026-04-28 [1] Bioconduc~
-#>  microViz           * 0.13.2        2026-12-19 [1] local
+#>  microViz           * 0.13.3        2026-12-19 [1] local
 #>  multtest             2.68.0        2026-04-28 [1] Bioconduc~
 #>  nlme                 3.1-171       2026-09-01 [3] CRAN (R 4.6.2)
 #>  numDeriv             2016.8-1.1    2019-06-06 [1] RSPM

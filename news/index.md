@@ -1,5 +1,17 @@
 # Changelog
 
+## microViz 0.13.3
+
+- Docs:
+  [`ord_plot_iris()`](https://david-barnett.github.io/microViz/reference/ord_plot_iris.md)
+  examples now use `linewidth` so the colour annotation ring has the
+  requested line width. Removed obsolete `size` alternatives from the
+  [`add_paths()`](https://david-barnett.github.io/microViz/reference/add_paths.md)
+  examples.
+- Maintenance: removed plotting code for ggplot2 versions before 3.4.0.
+  The ordination arrow helpers still accept `size` with a warning
+  ([\#229](https://github.com/david-barnett/microViz/issues/229)).
+
 ## microViz 0.13.2
 
 - Fix:

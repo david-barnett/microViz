@@ -66,7 +66,7 @@ ord_plot_iris(
 
 - anno_colour_style:
 
-  list of further arguments passed to geom_segment e.g. size
+  list of further arguments passed to geom_segment e.g. linewidth
 
 - anno_binary:
 
@@ -192,7 +192,7 @@ ord_plot_iris(
   tax_level = "Genus",
   n_taxa = 10,
   anno_colour = "nationality",
-  anno_colour_style = list(size = 3),
+  anno_colour_style = list(linewidth = 3),
   anno_binary = "female",
   anno_binary_style = list(shape = "F", size = 2.5),
   taxon_renamer = tax_renamer
@@ -210,7 +210,7 @@ if (interactive()) {
     tax_level = "Genus",
     n_taxa = 10,
     anno_colour = "nationality",
-    anno_colour_style = list(size = 3),
+    anno_colour_style = list(linewidth = 3),
     anno_binary = "female",
     anno_binary_style = list(shape = "F", size = 2.5),
     taxon_renamer = tax_renamer,

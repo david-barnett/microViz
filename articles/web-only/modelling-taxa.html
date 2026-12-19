@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../../index.html">microViz</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -115,7 +115,7 @@ using microViz <em>taxonomic association tree</em> plots.</p>
 </h3>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://david-barnett.github.io/microViz">microViz</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="font-weight: bold;">microViz version 0.13.2 - Copyright (C) 2021-2026 David Barnett</span></span></span>
+<span><span class="co">#&gt; <span style="font-weight: bold;">microViz version 0.13.3 - Copyright (C) 2021-2026 David Barnett</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Website: https://david-barnett.github.io/microViz</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Useful?  For citation details, run: `citation("microViz")`</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Silence? `suppressPackageStartupMessages(library(microViz))`</span></span>
@@ -578,11 +578,11 @@ of both a Phylum and a Class!</p>
 <span>    variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"UC"</span>, <span class="st">"female"</span>, <span class="st">"antibiotics"</span>, <span class="st">"steroids"</span>, <span class="st">"age_scaled"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; Proportional min_prevalence given: 0.1 --&gt; min 7/67 samples.</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:15:40.265318 - modelling at rank: Phylum</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:15:40.420141 - modelling at rank: Class</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:15:40.675286 - modelling at rank: Order</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:15:40.96807 - modelling at rank: Family</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:15:42.074418 - modelling at rank: Genus</span></span></code></pre></div>
+<span><span class="co">#&gt; 2026-12-19 11:56:07.894722 - modelling at rank: Phylum</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:08.015005 - modelling at rank: Class</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:08.222332 - modelling at rank: Order</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:08.503945 - modelling at rank: Family</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:08.900806 - modelling at rank: Genus</span></span></code></pre></div>
 <p>Why filter the taxa? <em>It’s less likely that we are interested in
 rare taxa, and models of rare taxon abundances are more likely to be
 unreliable. Reducing the the number of taxa modelled also makes
@@ -963,10 +963,10 @@ the data, as this approach uses counts.</p>
 <span>    variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"UC"</span>, <span class="st">"female"</span>, <span class="st">"antibiotics"</span>, <span class="st">"steroids"</span>, <span class="st">"age_scaled"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; Proportional min_prevalence given: 0.3 --&gt; min 21/67 samples.</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:16:08.005028 - modelling at rank: Phylum</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:16:08.125793 - modelling at rank: Class</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:16:08.320662 - modelling at rank: Order</span></span>
-<span><span class="co">#&gt; 2026-12-19 09:16:08.518071 - modelling at rank: Family</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:30.957653 - modelling at rank: Phylum</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:31.050987 - modelling at rank: Class</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:31.225915 - modelling at rank: Order</span></span>
+<span><span class="co">#&gt; 2026-12-19 11:56:31.376742 - modelling at rank: Family</span></span>
 <span><span class="va">bb_models</span></span>
 <span><span class="co">#&gt; psExtra object - a phyloseq object with extra slots:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1152,7 +1152,7 @@ these layouts to ensure they are always the same.</p>
 <span><span class="co">#&gt;  memoise              2.0.1         <span style="color: #555555;">2021-11-26</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM</span></span></span>
 <span><span class="co">#&gt;  mgcv                 1.9-4         <span style="color: #555555;">2025-11-07</span> <span style="color: #555555;">[3]</span> <span style="color: #555555;">CRAN (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  microbiome           1.34.0        <span style="color: #555555;">2026-04-28</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">Bioconduc~</span></span></span>
-<span><span class="co">#&gt;  microViz           * 0.13.2        <span style="color: #555555;">2026-12-19</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">local</span></span></span>
+<span><span class="co">#&gt;  microViz           * 0.13.3        <span style="color: #555555;">2026-12-19</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">local</span></span></span>
 <span><span class="co">#&gt;  multtest             2.68.0        <span style="color: #555555;">2026-04-28</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">Bioconduc~</span></span></span>
 <span><span class="co">#&gt;  nlme                 3.1-171       <span style="color: #555555;">2026-09-01</span> <span style="color: #555555;">[3]</span> <span style="color: #555555;">CRAN (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  numDeriv             <span style="color: #BB00BB; font-weight: bold;">2016.8-1.1   </span> <span style="color: #555555;">2019-06-06</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM</span></span></span>
