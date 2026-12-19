@@ -106,6 +106,7 @@ bd1$sex
 #> $model
 #> 
 #>  Homogeneity of multivariate dispersions
+#>  squared User-supplied distance
 #> 
 #> Call: vegan::betadisper(d = distMat, group = meta[[V]], type = method)
 #> 
@@ -159,8 +160,8 @@ PERM <- testDist %>%
     n_processes = 1, n_perms = 99
   )
 #> Dropping samples with missings: 4
-#> 2026-10-25 17:42:09.699698 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-10-25 17:42:09.928897 - Finished PERMANOVA
+#> 2026-12-19 07:06:17.983449 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 07:06:18.107413 - Finished PERMANOVA
 str(PERM, max.level = 1)
 #> Formal class 'psExtra' [package "microViz"] with 15 slots
 

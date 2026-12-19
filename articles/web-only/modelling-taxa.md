@@ -321,11 +321,11 @@ lm_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.1 --> min 7/67 samples.
-#> 2026-10-25 17:47:18.171512 - modelling at rank: Phylum
-#> 2026-10-25 17:47:18.334176 - modelling at rank: Class
-#> 2026-10-25 17:47:18.600093 - modelling at rank: Order
-#> 2026-10-25 17:47:18.903096 - modelling at rank: Family
-#> 2026-10-25 17:47:19.450614 - modelling at rank: Genus
+#> 2026-12-19 07:10:03.859767 - modelling at rank: Phylum
+#> 2026-12-19 07:10:03.948362 - modelling at rank: Class
+#> 2026-12-19 07:10:04.089499 - modelling at rank: Order
+#> 2026-12-19 07:10:04.248073 - modelling at rank: Family
+#> 2026-12-19 07:10:04.530603 - modelling at rank: Genus
 ```
 
 Why filter the taxa? *It’s less likely that we are interested in rare
@@ -787,10 +787,10 @@ bb_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.3 --> min 21/67 samples.
-#> 2026-10-25 17:47:47.532031 - modelling at rank: Phylum
-#> 2026-10-25 17:47:47.647478 - modelling at rank: Class
-#> 2026-10-25 17:47:47.87166 - modelling at rank: Order
-#> 2026-10-25 17:47:48.060026 - modelling at rank: Family
+#> 2026-12-19 07:10:21.221922 - modelling at rank: Phylum
+#> 2026-12-19 07:10:21.286868 - modelling at rank: Class
+#> 2026-12-19 07:10:21.393885 - modelling at rank: Order
+#> 2026-12-19 07:10:21.493452 - modelling at rank: Family
 bb_models
 #> psExtra object - a phyloseq object with extra slots:
 #> 
@@ -928,15 +928,15 @@ bb_stats %>%
 devtools::session_info()
 #> ─ Session info ───────────────────────────────────────────────────────────────
 #>  setting  value
-#>  version  R version 4.6.1 (2026-06-24)
-#>  os       Ubuntu 24.04.5 LTS
+#>  version  R version 4.6.2 (2026-10-29)
+#>  os       Ubuntu 26.04.1 LTS
 #>  system   x86_64, linux-gnu
 #>  ui       X11
 #>  language en
 #>  collate  C.UTF-8
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-10-25
+#>  date     2026-12-19
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -955,14 +955,14 @@ devtools::session_info()
 #>  cachem               1.1.0         2024-05-16 [1] RSPM
 #>  checkmate            2.3.4         2026-02-03 [1] RSPM
 #>  cli                  3.6.6         2026-04-09 [1] RSPM
-#>  cluster              2.1.8.2       2026-02-05 [3] CRAN (R 4.6.1)
-#>  codetools            0.2-20        2024-03-31 [3] CRAN (R 4.6.1)
+#>  cluster              2.1.8.3       2026-07-30 [3] CRAN (R 4.6.2)
+#>  codetools            0.2-20        2024-03-31 [3] CRAN (R 4.6.2)
 #>  colorspace           2.1-4         2026-10-08 [1] RSPM
 #>  corncob            * 0.4.2         2025-03-29 [1] RSPM
 #>  crayon               1.5.3         2024-06-20 [1] RSPM
 #>  data.table           1.18.6.1      2026-08-24 [1] RSPM
 #>  desc                 1.4.3         2023-12-10 [1] RSPM
-#>  detectseparation     0.4.0         2026-04-19 [1] RSPM
+#>  detectseparation     0.5.0         2026-12-16 [1] RSPM
 #>  devtools             2.5.2         2026-04-30 [1] RSPM
 #>  digest               0.6.39        2025-11-19 [1] RSPM
 #>  dplyr              * 1.2.1         2026-04-03 [1] RSPM
@@ -973,12 +973,12 @@ devtools::session_info()
 #>  foreach              1.5.2         2022-02-02 [1] RSPM
 #>  fs                   2.1.0         2026-04-18 [1] RSPM
 #>  generics             0.1.4         2025-05-09 [1] RSPM
-#>  ggforce              0.5.0         2025-06-18 [1] RSPM
-#>  ggplot2            * 4.0.3         2026-04-22 [1] RSPM
+#>  ggforce              0.6.0         2026-11-25 [1] RSPM
+#>  ggplot2            * 4.0.5         2026-12-03 [1] RSPM
 #>  ggraph               2.2.2         2025-08-24 [1] RSPM
 #>  ggrepel              0.9.8         2026-03-17 [1] RSPM
 #>  glue                 1.8.1         2026-04-17 [1] RSPM
-#>  graphlayouts         1.2.5         2026-07-22 [1] RSPM
+#>  graphlayouts         1.3.1         2026-12-11 [1] RSPM
 #>  gridExtra            2.3.1         2026-06-25 [1] RSPM
 #>  gtable               0.3.6         2024-10-25 [1] RSPM
 #>  htmltools            0.5.9         2025-12-04 [1] RSPM
@@ -990,22 +990,22 @@ devtools::session_info()
 #>  jsonlite             2.0.0         2025-03-27 [1] RSPM
 #>  knitr                1.52          2026-09-06 [1] RSPM
 #>  labeling             0.4.3         2023-08-29 [1] RSPM
-#>  lattice              0.22-9        2026-02-09 [3] CRAN (R 4.6.1)
+#>  lattice              0.23-1        2026-08-12 [3] CRAN (R 4.6.2)
 #>  lifecycle            1.0.5         2026-01-08 [1] RSPM
 #>  lpSolveAPI           5.5.2.0-17.15 2026-02-13 [1] RSPM
 #>  magrittr             2.0.5         2026-04-04 [1] RSPM
-#>  MASS                 7.3-65        2025-02-28 [3] CRAN (R 4.6.1)
-#>  Matrix               1.7-5         2026-03-21 [3] CRAN (R 4.6.1)
+#>  MASS                 7.3-66        2026-07-15 [3] CRAN (R 4.6.2)
+#>  Matrix               1.7-6         2026-07-25 [3] CRAN (R 4.6.2)
 #>  memoise              2.0.1         2021-11-26 [1] RSPM
-#>  mgcv                 1.9-4         2025-11-07 [3] CRAN (R 4.6.1)
+#>  mgcv                 1.9-4         2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome           1.34.0        2026-04-28 [1] Bioconduc~
-#>  microViz           * 0.13.2        2026-10-25 [1] local
+#>  microViz           * 0.13.2        2026-12-19 [1] local
 #>  multtest             2.68.0        2026-04-28 [1] Bioconduc~
-#>  nlme                 3.1-169       2026-03-27 [3] CRAN (R 4.6.1)
+#>  nlme                 3.1-171       2026-09-01 [3] CRAN (R 4.6.2)
 #>  numDeriv             2016.8-1.1    2019-06-06 [1] RSPM
-#>  otel                 0.2.0         2025-08-29 [1] RSPM
+#>  otel                 0.3.0         2026-11-07 [1] RSPM
 #>  patchwork            1.3.2         2025-08-25 [1] RSPM
-#>  permute              0.9-10        2026-02-06 [1] RSPM
+#>  permute              0.10-1        2026-11-19 [1] RSPM
 #>  phyloseq             1.56.0        2026-04-28 [1] Bioconduc~
 #>  pillar               1.11.1        2025-09-17 [1] RSPM
 #>  pkgbuild             1.4.8         2025-05-26 [1] RSPM
@@ -1014,9 +1014,9 @@ devtools::session_info()
 #>  pkgload              1.5.3         2026-06-15 [1] RSPM
 #>  plyr                 1.8.9         2023-10-02 [1] RSPM
 #>  polyclip             1.10-7        2024-07-23 [1] RSPM
-#>  purrr                1.2.2         2026-04-10 [1] RSPM
+#>  purrr                1.3.0         2026-12-15 [1] RSPM
 #>  R6                   2.6.1         2025-02-15 [1] RSPM
-#>  ragg                 1.5.2         2026-03-23 [1] RSPM
+#>  ragg                 1.6.0         2026-12-09 [1] RSPM
 #>  RColorBrewer         1.1-3         2022-04-03 [1] RSPM
 #>  Rcpp                 1.1.2         2026-07-05 [1] RSPM
 #>  registry             0.5-1         2019-03-05 [1] RSPM
@@ -1025,21 +1025,21 @@ devtools::session_info()
 #>  rlang                1.3.0         2026-07-05 [1] RSPM
 #>  rmarkdown            2.32          2026-09-01 [1] RSPM
 #>  ROI                  1.0-2         2026-01-12 [1] RSPM
-#>  ROI.plugin.lpsolve   1.0-2         2023-07-07 [1] RSPM
+#>  ROI.plugin.lpsolve   1.0-3         2026-12-01 [1] RSPM
 #>  Rtsne                0.17          2023-12-07 [1] RSPM
 #>  S4Vectors            0.50.3        2026-09-16 [1] Bioconduc~
-#>  S7                   0.2.2         2026-04-22 [1] RSPM
-#>  sass                 0.4.10        2025-04-11 [1] RSPM
+#>  S7                   1.0.1         2026-12-04 [1] RSPM
+#>  sass                 0.5.0         2026-11-20 [1] RSPM
 #>  scales               1.4.0         2025-04-24 [1] RSPM
 #>  Seqinfo              1.2.0         2026-04-28 [1] Bioconduc~
 #>  sessioninfo          1.2.4         2026-06-04 [1] RSPM
 #>  skimr                2.2.2         2026-01-10 [1] RSPM
-#>  slam                 0.1-56        2026-07-13 [1] RSPM
+#>  slam                 0.1-57        2026-12-08 [1] RSPM
 #>  stringi              1.8.9         2026-08-04 [1] RSPM
 #>  stringr              1.6.0         2025-11-04 [1] RSPM
-#>  survival             3.8-6         2026-01-16 [3] CRAN (R 4.6.1)
-#>  systemfonts          1.3.2         2026-03-05 [1] RSPM
-#>  textshaping          1.0.5         2026-03-06 [1] RSPM
+#>  survival             3.8-12        2026-09-09 [3] CRAN (R 4.6.2)
+#>  systemfonts          1.3.6         2026-12-10 [1] RSPM
+#>  textshaping          1.1.0         2026-11-20 [1] RSPM
 #>  tibble               3.3.1         2026-01-11 [1] RSPM
 #>  tidygraph            1.3.1         2024-01-30 [1] RSPM
 #>  tidyr                1.3.2         2025-12-19 [1] RSPM
@@ -1048,18 +1048,18 @@ devtools::session_info()
 #>  tweenr               2.0.3         2024-02-26 [1] RSPM
 #>  usethis              3.2.2         2026-09-10 [1] RSPM
 #>  utf8                 1.2.6         2025-06-08 [1] RSPM
-#>  vctrs                0.7.3         2026-04-11 [1] RSPM
-#>  vegan                2.7-6         2026-08-31 [1] RSPM
+#>  vctrs                0.7.4         2026-12-10 [1] RSPM
+#>  vegan                2.7-8         2026-11-18 [1] RSPM
 #>  viridis              0.6.5         2024-01-29 [1] RSPM
 #>  viridisLite          0.4.3         2026-02-04 [1] RSPM
 #>  withr                3.0.3         2026-06-19 [1] RSPM
-#>  xfun                 0.62          2026-10-16 [1] RSPM
+#>  xfun                 0.64          2026-12-17 [1] RSPM
 #>  XVector              0.52.0        2026-04-28 [1] Bioconduc~
 #>  yaml                 2.3.12        2025-12-10 [1] RSPM
 #> 
 #>  [1] /home/runner/work/_temp/Library
-#>  [2] /opt/R/4.6.1/lib/R/site-library
-#>  [3] /opt/R/4.6.1/lib/R/library
+#>  [2] /opt/R/4.6.2/lib/R/site-library
+#>  [3] /opt/R/4.6.2/lib/R/library
 #>  * ── Packages attached to the search path.
 #> 
 #> ──────────────────────────────────────────────────────────────────────────────

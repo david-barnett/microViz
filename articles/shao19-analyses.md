@@ -577,8 +577,8 @@ shao4d_perm <- shao4d %>%
     n_processes = 1
   )
 #> Dropping samples with missings: 15
-#> 2026-10-25 17:49:12.776523 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-10-25 17:49:13.322204 - Finished PERMANOVA
+#> 2026-12-19 07:11:20.508393 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 07:11:20.823865 - Finished PERMANOVA
 
 shao4d_perm %>% perm_get()
 #> Permutation test for adonis under reduced model
@@ -589,7 +589,7 @@ shao4d_perm %>% perm_get()
 #> vegan::adonis2(formula = formula, data = metadata, permutations = n_perms, by = by, parallel = parall)
 #>               Df SumOfSqs      R2       F Pr(>F)   
 #> birth_mode     1    10596 0.09060 29.4369   0.01 **
-#> sex            1      411 0.00352  1.1427   0.30   
+#> sex            1      411 0.00352  1.1427   0.31   
 #> number_reads   1     1287 0.01101  3.5765   0.01 **
 #> Residual     287   103310 0.88328                  
 #> Total        290   116961 1.00000                  
@@ -669,11 +669,11 @@ shao4d_treeStats <- shao4d_prev10 %>%
   taxatree_models2stats(.keep_models = TRUE) %>%
   # adjust the p values for multiple testing, within each rank
   taxatree_stats_p_adjust(method = "fdr", grouping = "rank")
-#> 2026-10-25 17:49:13.760056 - modelling at rank: phylum
-#> 2026-10-25 17:49:13.921154 - modelling at rank: class
-#> 2026-10-25 17:49:14.136283 - modelling at rank: order
-#> 2026-10-25 17:49:14.43029 - modelling at rank: family
-#> 2026-10-25 17:49:14.769519 - modelling at rank: genus
+#> 2026-12-19 07:11:21.088719 - modelling at rank: phylum
+#> 2026-12-19 07:11:21.189146 - modelling at rank: class
+#> 2026-12-19 07:11:21.31293 - modelling at rank: order
+#> 2026-12-19 07:11:21.490179 - modelling at rank: family
+#> 2026-12-19 07:11:21.686991 - modelling at rank: genus
 ```
 
 ``` r
@@ -754,12 +754,12 @@ treePlotsSimple <- shao4d_treeStats %>%
 treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #> List of 1
 #>  $ Csection: <ggraph>
-#>   ..@ data       : lyt_tbl_ [58 × 17] (S3: layout_tbl_graph/layout_ggraph/tbl_df/tbl/data.frame)
+#>   ..@ data       :  lyt_tbl_ [58 × 17] (S3: layout_tbl_graph/layout_ggraph/tbl_df/tbl/data.frame)
 #>  - attr(*, "graph")=Classes 'tbl_graph', 'igraph'  hidden list of 10
 #>   ..- attr(*, "active")= chr "edges"
 #>  - attr(*, "circular")= logi TRUE
-#>   ..@ layers     :List of 10
-#>   ..@ scales     :Classes 'ScalesList', 'ggproto', 'gg' <ggproto object: Class ScalesList, gg>
+#>   ..@ layers     : List of 10
+#>   ..@ scales     : Classes 'ScalesList', 'ggproto', 'gg' <ggproto object: Class ScalesList, gg>
 #>     add: function
 #>     add_defaults: function
 #>     add_missing: function
@@ -777,7 +777,7 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>     train_df: function
 #>     transform_df: function
 #>     super:  <ggproto object: Class ScalesList, gg> 
-#>   ..@ guides     :Classes 'Guides', 'ggproto', 'gg' <ggproto object: Class Guides, gg>
+#>   ..@ guides     : Classes 'Guides', 'ggproto', 'gg' <ggproto object: Class Guides, gg>
 #>     add: function
 #>     assemble: function
 #>     build: function
@@ -823,8 +823,9 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>     train: function
 #>     update_params: function
 #>     super:  <ggproto object: Class Guides, gg> 
-#>   ..@ mapping    : <ggplot2::mapping>  Named list()
-#>   ..@ theme      : <theme> List of 144
+#>   ..@ mapping    : <ggplot2::mapping> Named list()
+#>  .. .. - attr(*, "class")= chr [1:2] "uneval" "gg"
+#>   ..@ theme      : <theme>List of 144
 #>  .. .. $ line                            : <ggplot2::element_line>
 #>  .. ..  ..@ colour       : chr "black"
 #>  .. ..  ..@ linewidth    : num 0.5
@@ -853,7 +854,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : num 0.5
 #>  .. ..  ..@ angle        : num 0
 #>  .. ..  ..@ lineheight   : num 0.9
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : logi FALSE
 #>  .. ..  ..@ inherit.blank: logi FALSE
 #>  .. .. $ title                           : <ggplot2::element_text>
@@ -901,7 +903,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ fill       : NULL
 #>  .. .. $ spacing                         : 'simpleUnit' num 5.5points
 #>  .. ..  ..- attr(*, "unit")= int 8
-#>  .. .. $ margins                         : <ggplot2::margin> num [1:4] 5.5 5.5 5.5 5.5
+#>  .. .. $ margins                         : <ggplot2::margin> 'simpleUnit' num [1:4] 5.5points 5.5points 5.5points 5.5points
+#>  .. .. .. - attr(*, "unit")= int 8
 #>  .. .. $ aspect.ratio                    : NULL
 #>  .. .. $ axis.title                      : <ggplot2::element_blank>
 #>  .. .. $ axis.title.x                    : <ggplot2::element_text>
@@ -916,7 +919,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 2.75 0 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.75points 0points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.title.x.top                : <ggplot2::element_text>
@@ -931,7 +935,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : num 0
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 2.75 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 2.75points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.title.x.bottom             : NULL
@@ -947,7 +952,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : num 90
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 2.75 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.75points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.title.y.left               : NULL
@@ -963,7 +969,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : num -90
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 2.75
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 2.75points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text                       : <ggplot2::element_blank>
@@ -979,7 +986,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : num 1
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 2.2 0 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.2points 0points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.x.top                 : <ggplot2::element_text>
@@ -994,7 +1002,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : num 0
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 2.2 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 2.2points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.x.bottom              : NULL
@@ -1010,7 +1019,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : NULL
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 2.2 0 0
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.2points 0points 0points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.y.left                : NULL
@@ -1026,7 +1036,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : NULL
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 2.2
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 2.2points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.text.theta                 : NULL
@@ -1042,7 +1053,8 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. ..  ..@ vjust        : NULL
 #>  .. ..  ..@ angle        : NULL
 #>  .. ..  ..@ lineheight   : NULL
-#>  .. ..  ..@ margin       : <ggplot2::margin> num [1:4] 0 2.2 0 2.2
+#>  .. ..  ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.2points 0points 2.2points
+#>  .. .. .. .. - attr(*, "unit")= int 8
 #>  .. ..  ..@ debug        : NULL
 #>  .. ..  ..@ inherit.blank: logi TRUE
 #>  .. .. $ axis.ticks                      : <ggplot2::element_blank>
@@ -1148,9 +1160,10 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. .. $ legend.justification.right      : NULL
 #>  .. .. $ legend.justification.inside     : NULL
 #>  .. ..  [list output truncated]
+#>  .. .. - attr(*, "class")= chr "gg"
 #>  .. .. @ complete: logi TRUE
 #>  .. .. @ validate: logi TRUE
-#>   ..@ coordinates:Classes 'CoordCartesian', 'Coord', 'ggproto', 'gg' <ggproto object: Class CoordCartesian, Coord, gg>
+#>   ..@ coordinates: Classes 'CoordCartesian', 'Coord', 'ggproto', 'gg' <ggproto object: Class CoordCartesian, Coord, gg>
 #>     aspect: function
 #>     backtransform_range: function
 #>     clip: off
@@ -1178,7 +1191,7 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>     train_panel_guides: function
 #>     transform: function
 #>     super:  <ggproto object: Class CoordCartesian, Coord, gg> 
-#>   ..@ facet      :Classes 'FacetNull', 'Facet', 'ggproto', 'gg' <ggproto object: Class FacetNull, Facet, gg>
+#>   ..@ facet      : Classes 'FacetNull', 'Facet', 'ggproto', 'gg' <ggproto object: Class FacetNull, Facet, gg>
 #>     attach_axes: function
 #>     attach_strips: function
 #>     compute_layout: function
@@ -1201,7 +1214,7 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>     train_scales: function
 #>     vars: function
 #>     super:  <ggproto object: Class FacetNull, Facet, gg> 
-#>   ..@ layout     :Classes 'Layout', 'ggproto', 'gg' <ggproto object: Class Layout, gg>
+#>   ..@ layout     : Classes 'Layout', 'ggproto', 'gg' <ggproto object: Class Layout, gg>
 #>     coord: NULL
 #>     coord_params: list
 #>     facet: NULL
@@ -1222,10 +1235,11 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>     setup_panel_params: function
 #>     train_position: function
 #>     super:  <ggproto object: Class Layout, gg> 
-#>   ..@ labels     : <ggplot2::labels> List of 1
+#>   ..@ labels     : <ggplot2::labels>List of 1
 #>  .. .. $ title: Factor w/ 1 level "Csection": 1
+#>  .. .. - attr(*, "class")= chr "gg"
 #>   ..@ meta       : list()
-#>   ..@ plot_env   :<environment: 0x5622e98980c0>
+#>   ..@ plot_env   : <environment: 0x5627594d4ae0>
 ```
 
 ``` r
@@ -1343,15 +1357,15 @@ article](https://david-barnett.github.io/microViz/articles/web-only/compositions
 devtools::session_info()
 #> ─ Session info ───────────────────────────────────────────────────────────────
 #>  setting  value
-#>  version  R version 4.6.1 (2026-06-24)
-#>  os       Ubuntu 24.04.5 LTS
+#>  version  R version 4.6.2 (2026-10-29)
+#>  os       Ubuntu 26.04.1 LTS
 #>  system   x86_64, linux-gnu
 #>  ui       X11
 #>  language en
 #>  collate  C.UTF-8
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-10-25
+#>  date     2026-12-19
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -1371,10 +1385,9 @@ devtools::session_info()
 #>  circlize         0.4.18   2026-04-04 [1] RSPM
 #>  cli              3.6.6    2026-04-09 [1] RSPM
 #>  clue             0.3-68   2026-03-26 [1] RSPM
-#>  cluster          2.1.8.2  2026-02-05 [3] CRAN (R 4.6.1)
-#>  codetools        0.2-20   2024-03-31 [3] CRAN (R 4.6.1)
+#>  cluster          2.1.8.3  2026-07-30 [3] CRAN (R 4.6.2)
+#>  codetools        0.2-20   2024-03-31 [3] CRAN (R 4.6.2)
 #>  colorspace       2.1-4    2026-10-08 [1] RSPM
-#>  commonmark       2.0.0    2025-07-07 [1] RSPM
 #>  ComplexHeatmap   2.28.0   2026-04-28 [1] Bioconduc~
 #>  corncob          0.4.2    2025-03-29 [1] RSPM
 #>  crayon           1.5.3    2024-06-20 [1] RSPM
@@ -1392,14 +1405,14 @@ devtools::session_info()
 #>  fs               2.1.0    2026-04-18 [1] RSPM
 #>  generics         0.1.4    2025-05-09 [1] RSPM
 #>  GetoptLong       1.1.1    2026-04-08 [1] RSPM
-#>  ggforce          0.5.0    2025-06-18 [1] RSPM
-#>  ggplot2        * 4.0.3    2026-04-22 [1] RSPM
+#>  ggforce          0.6.0    2026-11-25 [1] RSPM
+#>  ggplot2        * 4.0.5    2026-12-03 [1] RSPM
 #>  ggraph           2.2.2    2025-08-24 [1] RSPM
 #>  ggrepel          0.9.8    2026-03-17 [1] RSPM
 #>  ggtext           0.2.0    2026-08-28 [1] RSPM
 #>  GlobalOptions    0.1.4    2026-04-08 [1] RSPM
 #>  glue             1.8.1    2026-04-17 [1] RSPM
-#>  graphlayouts     1.2.5    2026-07-22 [1] RSPM
+#>  graphlayouts     1.3.1    2026-12-11 [1] RSPM
 #>  gridExtra        2.3.1    2026-06-25 [1] RSPM
 #>  gridtext         0.1.6    2026-02-19 [1] RSPM
 #>  gtable           0.3.6    2024-10-25 [1] RSPM
@@ -1412,23 +1425,23 @@ devtools::session_info()
 #>  jsonlite         2.0.0    2025-03-27 [1] RSPM
 #>  knitr            1.52     2026-09-06 [1] RSPM
 #>  labeling         0.4.3    2023-08-29 [1] RSPM
-#>  lattice          0.22-9   2026-02-09 [3] CRAN (R 4.6.1)
+#>  lattice          0.23-1   2026-08-12 [3] CRAN (R 4.6.2)
 #>  lifecycle        1.0.5    2026-01-08 [1] RSPM
-#>  litedown         0.11     2026-08-26 [1] RSPM
+#>  litedown         1.1      2026-12-19 [1] RSPM
 #>  magrittr         2.0.5    2026-04-04 [1] RSPM
-#>  markdown         2.0      2025-03-23 [1] RSPM
-#>  MASS             7.3-65   2025-02-28 [3] CRAN (R 4.6.1)
-#>  Matrix           1.7-5    2026-03-21 [3] CRAN (R 4.6.1)
-#>  matrixStats      1.5.0    2025-01-07 [1] RSPM
+#>  markdown         2.1      2026-10-27 [1] RSPM
+#>  MASS             7.3-66   2026-07-15 [3] CRAN (R 4.6.2)
+#>  Matrix           1.7-6    2026-07-25 [3] CRAN (R 4.6.2)
+#>  matrixStats      1.6.0    2026-12-14 [1] RSPM
 #>  memoise          2.0.1    2021-11-26 [1] RSPM
-#>  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.1)
+#>  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome       1.34.0   2026-04-28 [1] Bioconduc~
-#>  microViz       * 0.13.2   2026-10-25 [1] local
+#>  microViz       * 0.13.2   2026-12-19 [1] local
 #>  multtest         2.68.0   2026-04-28 [1] Bioconduc~
-#>  nlme             3.1-169  2026-03-27 [3] CRAN (R 4.6.1)
-#>  otel             0.2.0    2025-08-29 [1] RSPM
+#>  nlme             3.1-171  2026-09-01 [3] CRAN (R 4.6.2)
+#>  otel             0.3.0    2026-11-07 [1] RSPM
 #>  patchwork      * 1.3.2    2025-08-25 [1] RSPM
-#>  permute          0.9-10   2026-02-06 [1] RSPM
+#>  permute          0.10-1   2026-11-19 [1] RSPM
 #>  phyloseq       * 1.56.0   2026-04-28 [1] Bioconduc~
 #>  pillar           1.11.1   2025-09-17 [1] RSPM
 #>  pkgbuild         1.4.8    2025-05-26 [1] RSPM
@@ -1438,9 +1451,9 @@ devtools::session_info()
 #>  plyr             1.8.9    2023-10-02 [1] RSPM
 #>  png              0.1-9    2026-03-15 [1] RSPM
 #>  polyclip         1.10-7   2024-07-23 [1] RSPM
-#>  purrr            1.2.2    2026-04-10 [1] RSPM
+#>  purrr            1.3.0    2026-12-15 [1] RSPM
 #>  R6               2.6.1    2025-02-15 [1] RSPM
-#>  ragg             1.5.2    2026-03-23 [1] RSPM
+#>  ragg             1.6.0    2026-12-09 [1] RSPM
 #>  RColorBrewer     1.1-3    2022-04-03 [1] RSPM
 #>  Rcpp             1.1.2    2026-07-05 [1] RSPM
 #>  registry         0.5-1    2019-03-05 [1] RSPM
@@ -1450,8 +1463,8 @@ devtools::session_info()
 #>  rmarkdown        2.32     2026-09-01 [1] RSPM
 #>  Rtsne            0.17     2023-12-07 [1] RSPM
 #>  S4Vectors        0.50.3   2026-09-16 [1] Bioconduc~
-#>  S7               0.2.2    2026-04-22 [1] RSPM
-#>  sass             0.4.10   2025-04-11 [1] RSPM
+#>  S7               1.0.1    2026-12-04 [1] RSPM
+#>  sass             0.5.0    2026-11-20 [1] RSPM
 #>  scales           1.4.0    2025-04-24 [1] RSPM
 #>  Seqinfo          1.2.0    2026-04-28 [1] Bioconduc~
 #>  seriation        1.6.0    2026-10-07 [1] RSPM
@@ -1459,30 +1472,30 @@ devtools::session_info()
 #>  shape            1.4.6.1  2024-02-23 [1] RSPM
 #>  stringi          1.8.9    2026-08-04 [1] RSPM
 #>  stringr          1.6.0    2025-11-04 [1] RSPM
-#>  survival         3.8-6    2026-01-16 [3] CRAN (R 4.6.1)
-#>  systemfonts      1.3.2    2026-03-05 [1] RSPM
-#>  textshaping      1.0.5    2026-03-06 [1] RSPM
+#>  survival         3.8-12   2026-09-09 [3] CRAN (R 4.6.2)
+#>  systemfonts      1.3.6    2026-12-10 [1] RSPM
+#>  textshaping      1.1.0    2026-11-20 [1] RSPM
 #>  tibble           3.3.1    2026-01-11 [1] RSPM
 #>  tidygraph        1.3.1    2024-01-30 [1] RSPM
 #>  tidyr            1.3.2    2025-12-19 [1] RSPM
 #>  tidyselect       1.2.1    2024-03-11 [1] RSPM
-#>  TSP              1.2.7    2026-03-23 [1] RSPM
+#>  TSP              1.3.0    2026-11-13 [1] RSPM
 #>  tweenr           2.0.3    2024-02-26 [1] RSPM
 #>  usethis          3.2.2    2026-09-10 [1] RSPM
 #>  utf8             1.2.6    2025-06-08 [1] RSPM
-#>  vctrs            0.7.3    2026-04-11 [1] RSPM
-#>  vegan            2.7-6    2026-08-31 [1] RSPM
+#>  vctrs            0.7.4    2026-12-10 [1] RSPM
+#>  vegan            2.7-8    2026-11-18 [1] RSPM
 #>  viridis          0.6.5    2024-01-29 [1] RSPM
 #>  viridisLite      0.4.3    2026-02-04 [1] RSPM
 #>  withr            3.0.3    2026-06-19 [1] RSPM
-#>  xfun             0.62     2026-10-16 [1] RSPM
+#>  xfun             0.64     2026-12-17 [1] RSPM
 #>  xml2             1.6.0    2026-06-22 [1] RSPM
 #>  XVector          0.52.0   2026-04-28 [1] Bioconduc~
 #>  yaml             2.3.12   2025-12-10 [1] RSPM
 #> 
 #>  [1] /home/runner/work/_temp/Library
-#>  [2] /opt/R/4.6.1/lib/R/site-library
-#>  [3] /opt/R/4.6.1/lib/R/library
+#>  [2] /opt/R/4.6.2/lib/R/site-library
+#>  [3] /opt/R/4.6.2/lib/R/library
 #>  * ── Packages attached to the search path.
 #> 
 #> ──────────────────────────────────────────────────────────────────────────────

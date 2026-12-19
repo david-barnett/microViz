@@ -1347,9 +1347,9 @@ shao4 %>%
   perm_get()
 ```
 
-    ## 2026-10-25 17:45:37.285085 - Starting PERMANOVA with 99 perms with 1 processes
+    ## 2026-12-19 07:08:41.338961 - Starting PERMANOVA with 99 perms with 1 processes
 
-    ## 2026-10-25 17:45:37.363616 - Finished PERMANOVA
+    ## 2026-12-19 07:08:41.384019 - Finished PERMANOVA
 
     ## Permutation test for adonis under reduced model
     ## Marginal effects of terms
@@ -1404,9 +1404,9 @@ shao4 %>%
 
     ## Dropping samples with missings: 15
 
-    ## 2026-10-25 17:45:37.625341 - Starting PERMANOVA with 99 perms with 1 processes
+    ## 2026-12-19 07:08:41.557364 - Starting PERMANOVA with 99 perms with 1 processes
 
-    ## 2026-10-25 17:45:38.373152 - Finished PERMANOVA
+    ## 2026-12-19 07:08:42.006789 - Finished PERMANOVA
 
     ## Permutation test for adonis under reduced model
     ## Marginal effects of terms
@@ -2043,33 +2043,33 @@ shaoModels <- shao4 %>%
 
     ## Proportional min_prevalence given: 0.1 --> min 31/306 samples.
 
-    ## 2026-10-25 17:46:00.36754 - modelling at rank: phylum
+    ## 2026-12-19 07:08:59.44234 - modelling at rank: phylum
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
 
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-10-25 17:46:00.510962 - modelling at rank: class
+    ## 2026-12-19 07:08:59.524472 - modelling at rank: class
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-10-25 17:46:00.718405 - modelling at rank: order
+    ## 2026-12-19 07:08:59.644678 - modelling at rank: order
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-10-25 17:46:00.962602 - modelling at rank: family
+    ## 2026-12-19 07:08:59.783031 - modelling at rank: family
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-10-25 17:46:01.264677 - modelling at rank: genus
+    ## 2026-12-19 07:08:59.945366 - modelling at rank: genus
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-10-25 17:46:01.617604 - modelling at rank: species
+    ## 2026-12-19 07:09:00.141596 - modelling at rank: species
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
@@ -2254,15 +2254,15 @@ devtools::session_info()
 
     ## ─ Session info ───────────────────────────────────────────────────────────────
     ##  setting  value
-    ##  version  R version 4.6.1 (2026-06-24)
-    ##  os       Ubuntu 24.04.5 LTS
+    ##  version  R version 4.6.2 (2026-10-29)
+    ##  os       Ubuntu 26.04.1 LTS
     ##  system   x86_64, linux-gnu
     ##  ui       X11
     ##  language en
     ##  collate  C.UTF-8
     ##  ctype    C.UTF-8
     ##  tz       UTC
-    ##  date     2026-10-25
+    ##  date     2026-12-19
     ##  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
     ##  quarto   NA
     ## 
@@ -2282,8 +2282,8 @@ devtools::session_info()
     ##  circlize         0.4.18   2026-04-04 [1] RSPM
     ##  cli              3.6.6    2026-04-09 [1] RSPM
     ##  clue             0.3-68   2026-03-26 [1] RSPM
-    ##  cluster          2.1.8.2  2026-02-05 [3] CRAN (R 4.6.1)
-    ##  codetools        0.2-20   2024-03-31 [3] CRAN (R 4.6.1)
+    ##  cluster          2.1.8.3  2026-07-30 [3] CRAN (R 4.6.2)
+    ##  codetools        0.2-20   2024-03-31 [3] CRAN (R 4.6.2)
     ##  colorspace       2.1-4    2026-10-08 [1] RSPM
     ##  ComplexHeatmap   2.28.0   2026-04-28 [1] Bioconduc~
     ##  corncob          0.4.2    2025-03-29 [1] RSPM
@@ -2303,13 +2303,13 @@ devtools::session_info()
     ##  fs               2.1.0    2026-04-18 [1] RSPM
     ##  generics         0.1.4    2025-05-09 [1] RSPM
     ##  GetoptLong       1.1.1    2026-04-08 [1] RSPM
-    ##  ggforce          0.5.0    2025-06-18 [1] RSPM
-    ##  ggplot2        * 4.0.3    2026-04-22 [1] RSPM
+    ##  ggforce          0.6.0    2026-11-25 [1] RSPM
+    ##  ggplot2        * 4.0.5    2026-12-03 [1] RSPM
     ##  ggraph           2.2.2    2025-08-24 [1] RSPM
     ##  ggrepel          0.9.8    2026-03-17 [1] RSPM
     ##  GlobalOptions    0.1.4    2026-04-08 [1] RSPM
     ##  glue             1.8.1    2026-04-17 [1] RSPM
-    ##  graphlayouts     1.2.5    2026-07-22 [1] RSPM
+    ##  graphlayouts     1.3.1    2026-12-11 [1] RSPM
     ##  gridExtra        2.3.1    2026-06-25 [1] RSPM
     ##  gtable           0.3.6    2024-10-25 [1] RSPM
     ##  htmltools        0.5.9    2025-12-04 [1] RSPM
@@ -2323,22 +2323,22 @@ devtools::session_info()
     ##  knitr            1.52     2026-09-06 [1] RSPM
     ##  labeling         0.4.3    2023-08-29 [1] RSPM
     ##  later            1.4.8    2026-03-05 [1] RSPM
-    ##  lattice          0.22-9   2026-02-09 [3] CRAN (R 4.6.1)
+    ##  lattice          0.23-1   2026-08-12 [3] CRAN (R 4.6.2)
     ##  lifecycle        1.0.5    2026-01-08 [1] RSPM
     ##  magrittr         2.0.5    2026-04-04 [1] RSPM
-    ##  MASS             7.3-65   2025-02-28 [3] CRAN (R 4.6.1)
-    ##  Matrix           1.7-5    2026-03-21 [3] CRAN (R 4.6.1)
-    ##  matrixStats      1.5.0    2025-01-07 [1] RSPM
+    ##  MASS             7.3-66   2026-07-15 [3] CRAN (R 4.6.2)
+    ##  Matrix           1.7-6    2026-07-25 [3] CRAN (R 4.6.2)
+    ##  matrixStats      1.6.0    2026-12-14 [1] RSPM
     ##  memoise          2.0.1    2021-11-26 [1] RSPM
-    ##  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.1)
+    ##  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
     ##  microbiome       1.34.0   2026-04-28 [1] Bioconduc~
-    ##  microViz       * 0.13.2   2026-10-25 [1] local
+    ##  microViz       * 0.13.2   2026-12-19 [1] local
     ##  mime             0.13     2025-03-17 [1] RSPM
     ##  multtest         2.68.0   2026-04-28 [1] Bioconduc~
-    ##  nlme             3.1-169  2026-03-27 [3] CRAN (R 4.6.1)
-    ##  otel             0.2.0    2025-08-29 [1] RSPM
+    ##  nlme             3.1-171  2026-09-01 [3] CRAN (R 4.6.2)
+    ##  otel             0.3.0    2026-11-07 [1] RSPM
     ##  patchwork        1.3.2    2025-08-25 [1] RSPM
-    ##  permute          0.9-10   2026-02-06 [1] RSPM
+    ##  permute          0.10-1   2026-11-19 [1] RSPM
     ##  phyloseq       * 1.56.0   2026-04-28 [1] Bioconduc~
     ##  pillar           1.11.1   2025-09-17 [1] RSPM
     ##  pkgbuild         1.4.8    2025-05-26 [1] RSPM
@@ -2349,9 +2349,9 @@ devtools::session_info()
     ##  png              0.1-9    2026-03-15 [1] RSPM
     ##  polyclip         1.10-7   2024-07-23 [1] RSPM
     ##  promises         1.5.0    2025-11-01 [1] RSPM
-    ##  purrr          * 1.2.2    2026-04-10 [1] RSPM
+    ##  purrr          * 1.3.0    2026-12-15 [1] RSPM
     ##  R6               2.6.1    2025-02-15 [1] RSPM
-    ##  ragg             1.5.2    2026-03-23 [1] RSPM
+    ##  ragg             1.6.0    2026-12-09 [1] RSPM
     ##  RColorBrewer     1.1-3    2022-04-03 [1] RSPM
     ##  Rcpp             1.1.2    2026-07-05 [1] RSPM
     ##  registry         0.5-1    2019-03-05 [1] RSPM
@@ -2361,40 +2361,40 @@ devtools::session_info()
     ##  rmarkdown        2.32     2026-09-01 [1] RSPM
     ##  Rtsne            0.17     2023-12-07 [1] RSPM
     ##  S4Vectors        0.50.3   2026-09-16 [1] Bioconduc~
-    ##  S7               0.2.2    2026-04-22 [1] RSPM
-    ##  sass             0.4.10   2025-04-11 [1] RSPM
+    ##  S7               1.0.1    2026-12-04 [1] RSPM
+    ##  sass             0.5.0    2026-11-20 [1] RSPM
     ##  scales           1.4.0    2025-04-24 [1] RSPM
     ##  Seqinfo          1.2.0    2026-04-28 [1] Bioconduc~
     ##  seriation      * 1.6.0    2026-10-07 [1] RSPM
     ##  sessioninfo      1.2.4    2026-06-04 [1] RSPM
     ##  shape            1.4.6.1  2024-02-23 [1] RSPM
-    ##  shiny          * 1.14.0   2026-06-21 [1] RSPM
+    ##  shiny          * 1.16.1   2026-12-16 [1] RSPM
     ##  stringi          1.8.9    2026-08-04 [1] RSPM
     ##  stringr          1.6.0    2025-11-04 [1] RSPM
-    ##  survival         3.8-6    2026-01-16 [3] CRAN (R 4.6.1)
-    ##  systemfonts      1.3.2    2026-03-05 [1] RSPM
-    ##  textshaping      1.0.5    2026-03-06 [1] RSPM
+    ##  survival         3.8-12   2026-09-09 [3] CRAN (R 4.6.2)
+    ##  systemfonts      1.3.6    2026-12-10 [1] RSPM
+    ##  textshaping      1.1.0    2026-11-20 [1] RSPM
     ##  tibble           3.3.1    2026-01-11 [1] RSPM
     ##  tidygraph        1.3.1    2024-01-30 [1] RSPM
     ##  tidyr            1.3.2    2025-12-19 [1] RSPM
     ##  tidyselect       1.2.1    2024-03-11 [1] RSPM
-    ##  TSP              1.2.7    2026-03-23 [1] RSPM
+    ##  TSP              1.3.0    2026-11-13 [1] RSPM
     ##  tweenr           2.0.3    2024-02-26 [1] RSPM
     ##  usethis          3.2.2    2026-09-10 [1] RSPM
     ##  utf8             1.2.6    2025-06-08 [1] RSPM
-    ##  vctrs            0.7.3    2026-04-11 [1] RSPM
-    ##  vegan            2.7-6    2026-08-31 [1] RSPM
+    ##  vctrs            0.7.4    2026-12-10 [1] RSPM
+    ##  vegan            2.7-8    2026-11-18 [1] RSPM
     ##  viridis          0.6.5    2024-01-29 [1] RSPM
     ##  viridisLite      0.4.3    2026-02-04 [1] RSPM
     ##  withr            3.0.3    2026-06-19 [1] RSPM
-    ##  xfun             0.62     2026-10-16 [1] RSPM
+    ##  xfun             0.64     2026-12-17 [1] RSPM
     ##  xtable           1.8-8    2026-02-22 [1] RSPM
     ##  XVector          0.52.0   2026-04-28 [1] Bioconduc~
     ##  yaml             2.3.12   2025-12-10 [1] RSPM
     ## 
     ##  [1] /home/runner/work/_temp/Library
-    ##  [2] /opt/R/4.6.1/lib/R/site-library
-    ##  [3] /opt/R/4.6.1/lib/R/library
+    ##  [2] /opt/R/4.6.2/lib/R/site-library
+    ##  [3] /opt/R/4.6.2/lib/R/library
     ##  * ── Packages attached to the search path.
     ## 
     ## ──────────────────────────────────────────────────────────────────────────────
