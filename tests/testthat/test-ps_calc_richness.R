@@ -2,8 +2,6 @@ library(dplyr)
 
 test_that("microbiome chao1 results don't change", {
 
-  skip_if(packageVersion("microbiome") < "1.16")
-
   # see https://github.com/microbiome/microbiome/issues/150
   # change seems to occur between bioconductor 3.13 and 3.14
   ps <-
@@ -19,8 +17,6 @@ test_that("microbiome chao1 results don't change", {
 
 test_that("ps_calc_richness results don't change", {
 
-  skip_if(packageVersion("microbiome") < "1.16")
-
   ps <-
     microViz::ibd %>%
     ps_filter(abx == "abx") %>%
@@ -35,8 +31,6 @@ test_that("ps_calc_richness results don't change", {
 
 #
 test_that("ps_calc_richness supported plot doesn't change", {
-  skip_if(packageVersion("microbiome") < "1.16")
-
   p <- microViz::ibd %>%
     ps_filter(abx == "abx") %>%
     tax_fix() %>%
@@ -57,7 +51,6 @@ test_that("ps_calc_richness supported plot doesn't change", {
     ) +
     ggplot2::theme_test()
 
-  skip_if(packageVersion("ggplot2") < "3.4.0")
   vdiffr::expect_doppelganger(title = "richness-pca", fig = p)
 })
 
