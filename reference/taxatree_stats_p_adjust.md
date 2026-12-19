@@ -113,9 +113,9 @@ bb_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.3 --> min 21/67 samples.
-#> 2026-12-19 14:52:26.207907 - modelling at rank: Phylum
-#> 2026-12-19 14:52:26.299663 - modelling at rank: Class
-#> 2026-12-19 14:52:26.437729 - modelling at rank: Order
+#> 2026-12-19 17:01:27.001533 - modelling at rank: Phylum
+#> 2026-12-19 17:01:27.118765 - modelling at rank: Class
+#> 2026-12-19 17:01:27.286551 - modelling at rank: Order
 
 bb_stats <- bb_models %>%
   taxatree_models2stats(param = "mu") %>%

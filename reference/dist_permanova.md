@@ -135,8 +135,8 @@ PERM <- testDist %>%
     n_perms = 99 # only 99 perms used in examples for speed (use 9999+!)
   )
 #> Dropping samples with missings: 4
-#> 2026-12-19 14:51:17.425672 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-19 14:51:17.596484 - Finished PERMANOVA
+#> 2026-12-19 17:00:06.147404 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 17:00:06.379433 - Finished PERMANOVA
 PERM
 #> psExtra object - a phyloseq object with extra slots:
 #> 
@@ -176,8 +176,8 @@ PERM2 <- testDist %>%
     n_processes = 1, n_perms = 99
   )
 #> Dropping samples with missings: 4
-#> 2026-12-19 14:51:17.63071 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-19 14:51:17.829502 - Finished PERMANOVA
+#> 2026-12-19 17:00:06.41438 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 17:00:06.680625 - Finished PERMANOVA
 perm_get(PERM2)
 #> Permutation test for adonis under reduced model
 #> Marginal effects of terms
@@ -202,8 +202,8 @@ PERM3 <- testDist %>%
     n_processes = 1, n_perms = 99
   )
 #> Dropping samples with missings: 4
-#> 2026-12-19 14:51:17.842344 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-19 14:51:18.044281 - Finished PERMANOVA
+#> 2026-12-19 17:00:06.695929 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-19 17:00:06.964523 - Finished PERMANOVA
 perm_get(PERM3)
 #> Permutation test for adonis under reduced model
 #> Marginal effects of terms
