@@ -76,5 +76,24 @@ test_that("otu_get subsetting works as expected", {
   )
   expect_error(otu_get(shao19, samples = 1:5000), "Invalid sample selection")
   expect_error(otu_get(shao19, taxa = 1:50000), "Invalid taxa selection")
-  expect_error(otu_get(shao19, samples = 1:5000), "Invalid sample selection")
+})
+
+otu_counts <- matrix(
+  1:12, nrow = 3, byrow = TRUE,
+  dimnames = list(c("S1", "S2", "S3"), c("A", "B", "C", "D"))
+)
+
+test_that("otu_get returns samples as rows for either input orientation", {
+  samples_as_rows <- phyloseq::otu_table(otu_counts, taxa_are_rows = FALSE)
+  taxa_as_rows <- phyloseq::otu_table(t(otu_counts), taxa_are_rows = TRUE)
+
+  expect_identical(otu_get(samples_as_rows), samples_as_rows)
+  expect_identical(otu_get(taxa_as_rows), samples_as_rows)
+})
+
+test_that("otu_get preserves the requested sample and taxon order", {
+  otu <- phyloseq::otu_table(t(otu_counts), taxa_are_rows = TRUE)
+  result <- otu_get(otu, samples = c(3, 1), taxa = c(4, 2))
+
+  expect_identical(as(result, "matrix"), otu_counts[c(3, 1), c(4, 2)])
 })
