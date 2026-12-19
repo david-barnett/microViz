@@ -1347,9 +1347,9 @@ shao4 %>%
   perm_get()
 ```
 
-    ## 2026-12-19 13:05:38.737291 - Starting PERMANOVA with 99 perms with 1 processes
+    ## 2026-12-19 14:54:09.525965 - Starting PERMANOVA with 99 perms with 1 processes
 
-    ## 2026-12-19 13:05:38.778086 - Finished PERMANOVA
+    ## 2026-12-19 14:54:09.584266 - Finished PERMANOVA
 
     ## Permutation test for adonis under reduced model
     ## Marginal effects of terms
@@ -1404,9 +1404,9 @@ shao4 %>%
 
     ## Dropping samples with missings: 15
 
-    ## 2026-12-19 13:05:38.926677 - Starting PERMANOVA with 99 perms with 1 processes
+    ## 2026-12-19 14:54:09.777993 - Starting PERMANOVA with 99 perms with 1 processes
 
-    ## 2026-12-19 13:05:39.349154 - Finished PERMANOVA
+    ## 2026-12-19 14:54:10.377221 - Finished PERMANOVA
 
     ## Permutation test for adonis under reduced model
     ## Marginal effects of terms
@@ -2031,33 +2031,33 @@ shaoModels <- shao4 %>%
 
     ## Proportional min_prevalence given: 0.1 --> min 31/306 samples.
 
-    ## 2026-12-19 13:05:56.369711 - modelling at rank: phylum
+    ## 2026-12-19 14:54:30.891359 - modelling at rank: phylum
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
 
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 13:05:56.451232 - modelling at rank: class
+    ## 2026-12-19 14:54:30.999454 - modelling at rank: class
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 13:05:56.571099 - modelling at rank: order
+    ## 2026-12-19 14:54:31.164577 - modelling at rank: order
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 13:05:56.706939 - modelling at rank: family
+    ## 2026-12-19 14:54:31.355291 - modelling at rank: family
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 13:05:56.866309 - modelling at rank: genus
+    ## 2026-12-19 14:54:31.587925 - modelling at rank: genus
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
 
-    ## 2026-12-19 13:05:57.063004 - modelling at rank: species
+    ## 2026-12-19 14:54:31.856697 - modelling at rank: species
 
     ## Warning in do.call(fun, list(txt)): 15 / 306 values are NA in Female
     ## Warning in do.call(fun, list(txt)): 14 / 306 values are NA in Birth_weight_Z
