@@ -1,10 +1,6 @@
 library(phyloseq)
 data("dietswap", package = "microbiome")
 
-options(width = 80)
-
-
-
 test_that("microbiome's dietswap data hasn't changed", {
   expect_snapshot(dietswap)
   tt_df <- data.frame(tax_table(dietswap), check.names = FALSE)

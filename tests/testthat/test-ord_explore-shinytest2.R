@@ -6,9 +6,6 @@ test_that("ord_explore app works: unconstrained ords", {
   skip_on_os(os = c("windows", "linux"))
   skip_on_os(os = "mac", arch = "x86_64")
 
-  # Set test options
-  options(width = 80)
-
   # Prepare the data
   data("shao19")
   ps <- shao19 %>% ps_filter(infant_age == 10, sex == "female") # only 5 samples
