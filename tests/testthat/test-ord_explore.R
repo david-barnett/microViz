@@ -1,6 +1,5 @@
 data("esophagus", package = "phyloseq")
 data("dietswap", package = "microbiome")
-options(width = 80)
 
 # ord_explore_init -----------------------------------------------------------
 test_that("ord_explore_init stays the same", {
