@@ -7,7 +7,7 @@ exploration of your data/ ordination plot.
 
 library(phyloseq)
 library(microViz)
-#> microViz version 0.13.4 - Copyright (C) 2021-2026 David Barnett
+#> microViz version 0.13.5 - Copyright (C) 2021-2026 David Barnett
 #> ! Website: https://david-barnett.github.io/microViz
 #> ✔ Useful?  For citation details, run: `citation("microViz")`
 #> ✖ Silence? `suppressPackageStartupMessages(library(microViz))`
@@ -151,7 +151,7 @@ devtools::session_info()
 #>  memoise        2.0.1    2021-11-26 [1] RSPM
 #>  mgcv           1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome     1.34.0   2026-04-28 [1] Bioconduc~
-#>  microViz     * 0.13.4   2026-12-20 [1] local
+#>  microViz     * 0.13.5   2026-12-20 [1] local
 #>  multtest       2.68.0   2026-04-28 [1] Bioconduc~
 #>  nlme           3.1-171  2026-09-01 [3] CRAN (R 4.6.2)
 #>  otel           0.3.0    2026-11-07 [1] RSPM

@@ -1,5 +1,12 @@
 # Changelog
 
+## microViz 0.13.5
+
+- [`ord_plot()`](https://david-barnett.github.io/microViz/reference/ord_plot.md)
+  now gives a clearer error when you select an axis that the ordination
+  does not have
+  ([\#206](https://github.com/david-barnett/microViz/issues/206)).
+
 ## microViz 0.13.4
 
 - [`ps_calc_richness()`](https://david-barnett.github.io/microViz/reference/ps_calc_richness.md)

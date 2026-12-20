@@ -19,7 +19,7 @@ using microViz *taxonomic association tree* plots.
 ``` r
 
 library(microViz)
-#> microViz version 0.13.4 - Copyright (C) 2021-2026 David Barnett
+#> microViz version 0.13.5 - Copyright (C) 2021-2026 David Barnett
 #> ! Website: https://david-barnett.github.io/microViz
 #> ✔ Useful?  For citation details, run: `citation("microViz")`
 #> ✖ Silence? `suppressPackageStartupMessages(library(microViz))`
@@ -321,11 +321,11 @@ lm_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.1 --> min 7/67 samples.
-#> 2026-12-20 07:51:25.061091 - modelling at rank: Phylum
-#> 2026-12-20 07:51:25.180873 - modelling at rank: Class
-#> 2026-12-20 07:51:25.366813 - modelling at rank: Order
-#> 2026-12-20 07:51:25.59226 - modelling at rank: Family
-#> 2026-12-20 07:51:26.481018 - modelling at rank: Genus
+#> 2026-12-20 12:49:10.873111 - modelling at rank: Phylum
+#> 2026-12-20 12:49:10.996546 - modelling at rank: Class
+#> 2026-12-20 12:49:11.189867 - modelling at rank: Order
+#> 2026-12-20 12:49:11.421437 - modelling at rank: Family
+#> 2026-12-20 12:49:11.829312 - modelling at rank: Genus
 ```
 
 Why filter the taxa? *It’s less likely that we are interested in rare
@@ -787,10 +787,10 @@ bb_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.3 --> min 21/67 samples.
-#> 2026-12-20 07:51:46.639214 - modelling at rank: Phylum
-#> 2026-12-20 07:51:46.742635 - modelling at rank: Class
-#> 2026-12-20 07:51:46.879849 - modelling at rank: Order
-#> 2026-12-20 07:51:47.037858 - modelling at rank: Family
+#> 2026-12-20 12:49:33.133152 - modelling at rank: Phylum
+#> 2026-12-20 12:49:33.227156 - modelling at rank: Class
+#> 2026-12-20 12:49:33.398919 - modelling at rank: Order
+#> 2026-12-20 12:49:33.550358 - modelling at rank: Family
 bb_models
 #> psExtra object - a phyloseq object with extra slots:
 #> 
@@ -999,7 +999,7 @@ devtools::session_info()
 #>  memoise              2.0.1         2021-11-26 [1] RSPM
 #>  mgcv                 1.9-4         2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome           1.34.0        2026-04-28 [1] Bioconduc~
-#>  microViz           * 0.13.4        2026-12-20 [1] local
+#>  microViz           * 0.13.5        2026-12-20 [1] local
 #>  multtest             2.68.0        2026-04-28 [1] Bioconduc~
 #>  nlme                 3.1-171       2026-09-01 [3] CRAN (R 4.6.2)
 #>  numDeriv             2016.8-1.1    2019-06-06 [1] RSPM
