@@ -40,6 +40,16 @@ test_that("n_max keeps the family that dominates the most samples", {
   )
 })
 
+test_that("undominated samples do not count towards n_max", {
+  result <- ps_calc_dominant(example_ps, rank = "Family", threshold = 0.75, n_max = 1)
+
+  metadata <- phyloseq::sample_data(result)
+  expect_identical(
+    setNames(metadata$dominant_Family, rownames(metadata)),
+    c(high_depth = "Alpha", at_cutoff = "none", below = "none", above = "none")
+  )
+})
+
 ps <- microViz::ibd %>%
   tax_filter(min_prevalence = 3) %>%
   tax_fix() %>%
