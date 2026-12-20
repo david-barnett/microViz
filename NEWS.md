@@ -1,3 +1,9 @@
+# microViz 0.13.4
+
+- `ps_calc_richness()` now honours `varname` when `detection` is nonzero (#183).
+  It now accepts one detection threshold per call. To compare thresholds, call
+  the function once per threshold with a distinct `varname` each time.
+
 # microViz 0.13.3
 
 - Docs: `ord_plot_iris()` examples now use `linewidth` so the colour annotation ring has the requested line width. Removed obsolete `size` alternatives from the `add_paths()` examples.

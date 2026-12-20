@@ -16,7 +16,8 @@
 #' @param rank taxonomic rank name, or "unique"
 #' @param index
 #' "observed" or "chao1" - name of richness estimate from microbiome::richness()
-#' @param detection Detection threshold. Used for the "observed" index.
+#' @param detection A single numeric threshold. The "observed" index counts
+#'   taxa with abundance strictly greater than this value.
 #' @param varname name of the variable to be added to phyloseq sample data
 #'
 #' @return phyloseq
@@ -45,7 +46,9 @@ ps_calc_richness <- function(ps,
                              detection = 0,
                              varname = paste0(index, "_", rank)) {
   # argument checks
-  stopifnot(is.numeric(detection))
+  if (!rlang::is_bare_numeric(detection, n = 1)) {
+    stop("`detection` must be a single numeric threshold")
+  }
   if (!inherits(ps, "phyloseq")) stop("ps must be a phyloseq object")
   psCheckRanks(ps = ps, rank = rank, varname = "rank", or = "unique")
   index <- tolower(index)
@@ -55,8 +58,8 @@ ps_calc_richness <- function(ps,
   psAgg <- tax_agg(ps = ps, rank = rank, force = TRUE) %>% ps_get()
   df <- microbiome::richness(x = psAgg, index = index, detection = detection)
 
-  # rename richness variable
-  colnames(df)[colnames(df) == index] <- varname
+  colnames(df) <- varname
+
   # add rownames column to join by (as it is the sample names)
   df[[".rownames."]] <- rownames(df)
 
