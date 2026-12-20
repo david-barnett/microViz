@@ -321,11 +321,11 @@ lm_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.1 --> min 7/67 samples.
-#> 2026-12-19 17:05:04.181068 - modelling at rank: Phylum
-#> 2026-12-19 17:05:04.348876 - modelling at rank: Class
-#> 2026-12-19 17:05:04.616901 - modelling at rank: Order
-#> 2026-12-19 17:05:04.920449 - modelling at rank: Family
-#> 2026-12-19 17:05:05.462189 - modelling at rank: Genus
+#> 2026-12-20 05:20:03.615866 - modelling at rank: Phylum
+#> 2026-12-20 05:20:03.742624 - modelling at rank: Class
+#> 2026-12-20 05:20:03.938595 - modelling at rank: Order
+#> 2026-12-20 05:20:04.174183 - modelling at rank: Family
+#> 2026-12-20 05:20:04.592942 - modelling at rank: Genus
 ```
 
 Why filter the taxa? *It’s less likely that we are interested in rare
@@ -787,10 +787,10 @@ bb_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.3 --> min 21/67 samples.
-#> 2026-12-19 17:05:33.873576 - modelling at rank: Phylum
-#> 2026-12-19 17:05:33.987492 - modelling at rank: Class
-#> 2026-12-19 17:05:34.17153 - modelling at rank: Order
-#> 2026-12-19 17:05:34.357652 - modelling at rank: Family
+#> 2026-12-20 05:20:25.852629 - modelling at rank: Phylum
+#> 2026-12-20 05:20:25.94552 - modelling at rank: Class
+#> 2026-12-20 05:20:26.10589 - modelling at rank: Order
+#> 2026-12-20 05:20:26.247519 - modelling at rank: Family
 bb_models
 #> psExtra object - a phyloseq object with extra slots:
 #> 
@@ -936,7 +936,7 @@ devtools::session_info()
 #>  collate  C.UTF-8
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-12-19
+#>  date     2026-12-20
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -999,7 +999,7 @@ devtools::session_info()
 #>  memoise              2.0.1         2021-11-26 [1] RSPM
 #>  mgcv                 1.9-4         2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome           1.34.0        2026-04-28 [1] Bioconduc~
-#>  microViz           * 0.13.3        2026-12-19 [1] local
+#>  microViz           * 0.13.3        2026-12-20 [1] local
 #>  multtest             2.68.0        2026-04-28 [1] Bioconduc~
 #>  nlme                 3.1-171       2026-09-01 [3] CRAN (R 4.6.2)
 #>  numDeriv             2016.8-1.1    2019-06-06 [1] RSPM

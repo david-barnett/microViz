@@ -742,7 +742,7 @@ devtools::session_info()
 #>  collate  C.UTF-8
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-12-19
+#>  date     2026-12-20
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -804,7 +804,7 @@ devtools::session_info()
 #>  memoise          2.0.1    2021-11-26 [1] RSPM
 #>  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome       1.34.0   2026-04-28 [1] Bioconduc~
-#>  microViz       * 0.13.3   2026-12-19 [1] local
+#>  microViz       * 0.13.3   2026-12-20 [1] local
 #>  multtest         2.68.0   2026-04-28 [1] Bioconduc~
 #>  nlme             3.1-171  2026-09-01 [3] CRAN (R 4.6.2)
 #>  otel             0.3.0    2026-11-07 [1] RSPM
