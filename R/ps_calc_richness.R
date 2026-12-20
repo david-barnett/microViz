@@ -16,8 +16,8 @@
 #' @param rank taxonomic rank name, or "unique"
 #' @param index
 #' "observed" or "chao1" - name of richness estimate from microbiome::richness()
-#' @param detection A single numeric threshold. The "observed" index counts
-#'   taxa with abundance strictly greater than this value.
+#' @param detection A single numeric threshold used only when `index = "observed"`.
+#'   Only taxa with abundance strictly greater than this threshold are counted.
 #' @param varname name of the variable to be added to phyloseq sample data
 #'
 #' @return phyloseq

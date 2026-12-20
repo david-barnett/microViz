@@ -19,8 +19,8 @@ ps_calc_richness(
 
 \item{index}{"observed" or "chao1" - name of richness estimate from microbiome::richness()}
 
-\item{detection}{A single numeric threshold. The "observed" index counts
-taxa with abundance strictly greater than this value.}
+\item{detection}{A single numeric threshold used only when \code{index = "observed"}.
+Only taxa with abundance strictly greater than this threshold are counted.}
 
 \item{varname}{name of the variable to be added to phyloseq sample data}
 }
