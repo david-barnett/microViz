@@ -557,10 +557,13 @@ checkValidEllipsesOrdPlot <- function(..., ps) {
 
 ordSiteScores <- function(sites, axes) {
   n_axes <- ncol(sites)
+  if (n_axes == 1L) {
+    stop("ord_plot() requires at least two ordination axes.", call. = FALSE)
+  }
   if (max(axes) > n_axes) {
     stop(
       "Requested axes ", paste(axes, collapse = " and "), ", but only ",
-      n_axes, ngettext(n_axes, " axis is available.", " axes are available."),
+      n_axes, " axes are available.",
       call. = FALSE
     )
   }

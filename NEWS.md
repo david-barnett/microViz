@@ -1,7 +1,7 @@
 # microViz 0.13.5
 
-- `ord_plot()` now reports which axes were requested and how many are available
-  when the ordination has too few dimensions (#206).
+- `ord_plot()` now explains when an ordination has too few axes to plot
+  or a requested axis is unavailable (#206).
 
 # microViz 0.13.4
 

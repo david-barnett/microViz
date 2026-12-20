@@ -49,14 +49,14 @@ test_that("checkValidEllipsesOrdPlot works", {
   )
 })
 
-test_that("ord_plot reports unavailable axes for a one-dimensional PCA", {
+test_that("ord_plot explains why a one-dimensional PCA cannot be plotted", {
   # With two phyla, CLR leaves only one independent dimension (#206).
   ord <- microViz::ibd %>%
     tax_select(c("Firmicutes", "Bacteroidetes")) %>%
     tax_transform("clr", rank = "Phylum") %>%
     ord_calc("PCA")
 
-  expect_error(ord_plot(ord), "Requested axes 1 and 2, but only 1 axis is available")
+  expect_error(ord_plot(ord), "requires at least two ordination axes")
 })
 
 test_that("ord_plot can reverse NMDS axes but rejects a missing third axis", {
