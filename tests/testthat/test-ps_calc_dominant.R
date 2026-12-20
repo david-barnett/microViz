@@ -1,11 +1,14 @@
 library(ggplot2)
 
-# Alpha has the most reads overall, but Beta dominates more samples.
+# Sample names give the leading family and its percentage of reads.
+# Greater sequencing depth in alpha_95 gives Alpha the most reads overall.
 counts <- rbind(
-  high_depth = c(95, 1, 2, 2),
-  at_cutoff  = c(4, 3, 2, 1),
-  below      = c(8, 5, 4, 3),
-  above      = c(2, 4, 3, 1)
+  alpha_95 = c(95, 1, 2, 2),
+  beta_50  = c(4, 3, 2, 1),
+  beta_45  = c(8, 5, 4, 3),
+  beta_70  = c(2, 4, 3, 1),
+  alpha_45 = c(9, 5, 3, 3),
+  gamma_45 = c(3, 5, 3, 9)
 )
 taxonomy <- cbind(
   Family = c("Alpha", "Beta", "Beta", "Gamma"),
@@ -26,27 +29,23 @@ test_that("dominance includes families that reach the threshold after aggregatio
   metadata <- phyloseq::sample_data(result)
   expect_identical(
     setNames(metadata$dominant_Family, rownames(metadata)),
-    c(high_depth = "Alpha", at_cutoff = "Beta", below = "none", above = "Beta")
+    c(
+      alpha_95 = "Alpha", beta_50 = "Beta", beta_45 = "none",
+      beta_70 = "Beta", alpha_45 = "none", gamma_45 = "none"
+    )
   )
 })
 
-test_that("n_max keeps the family that dominates the most samples", {
+test_that("n_max excludes 'none' and keeps the most frequently dominant family", {
   result <- ps_calc_dominant(example_ps, rank = "Family", threshold = 0.5, n_max = 1)
 
   metadata <- phyloseq::sample_data(result)
   expect_identical(
     setNames(metadata$dominant_Family, rownames(metadata)),
-    c(high_depth = "other", at_cutoff = "Beta", below = "none", above = "Beta")
-  )
-})
-
-test_that("undominated samples do not count towards n_max", {
-  result <- ps_calc_dominant(example_ps, rank = "Family", threshold = 0.75, n_max = 1)
-
-  metadata <- phyloseq::sample_data(result)
-  expect_identical(
-    setNames(metadata$dominant_Family, rownames(metadata)),
-    c(high_depth = "Alpha", at_cutoff = "none", below = "none", above = "none")
+    c(
+      alpha_95 = "other", beta_50 = "Beta", beta_45 = "none",
+      beta_70 = "Beta", alpha_45 = "none", gamma_45 = "none"
+    )
   )
 })
 
