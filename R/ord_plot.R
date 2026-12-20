@@ -246,11 +246,10 @@ ord_plot <-
 
     # get data point positions ------------------------------------------------
 
-    # NMDS and DCA ordinations needs alternative handling
+    # NMDS and DCA return all site axes when choices is omitted.
     if (inherits(ordination, c("decorana", "metaMDS"))) {
-      siteScoresDf <- as.data.frame(
-        vegan::scores(ordination, display = "sites", choices = axes)
-      )
+      sites <- vegan::scores(ordination, display = "sites")
+      siteScoresDf <- ordSiteScores(sites, axes)
       axesLabs <- axesNames <- colnames(siteScoresDf)
     } else {
       # get all scores of ordination, to ensure consistent scaling
@@ -259,8 +258,7 @@ ord_plot <-
         choices = seq_len(max(axes)), display = "all"
       )
 
-      # retrieve scores from model object
-      siteScoresDf <- as.data.frame(ordsum[["sites"]][, axes, drop = FALSE])
+      siteScoresDf <- ordSiteScores(ordsum[["sites"]], axes)
 
       # if RDA/PCA method: get species scores (aka feature loadings)
       if (info$ord_info$method %in% c("RDA", "PCA", "CCA")) {
@@ -555,6 +553,21 @@ checkValidEllipsesOrdPlot <- function(..., ps) {
     }
   }
   return(ellipses)
+}
+
+ordSiteScores <- function(sites, axes) {
+  n_axes <- ncol(sites)
+  if (n_axes == 1L) {
+    stop("ord_plot() requires at least two ordination axes.", call. = FALSE)
+  }
+  if (max(axes) > n_axes) {
+    stop(
+      "Requested axes ", paste(axes, collapse = " and "), ", but only ",
+      n_axes, " axes are available.",
+      call. = FALSE
+    )
+  }
+  as.data.frame(sites[, axes, drop = FALSE])
 }
 
 # proportion of total variation for chosen axes; uses vegan's "sumev"

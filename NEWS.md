@@ -1,3 +1,8 @@
+# microViz 0.13.5
+
+- `ord_plot()` now gives a clearer error when you select an axis that
+  the ordination does not have (#206).
+
 # microViz 0.13.4
 
 - `ps_calc_richness()` now honours `varname` when `detection` is nonzero (#183).
