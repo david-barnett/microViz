@@ -1,5 +1,21 @@
 library(dplyr)
 
+test_that("observed richness honours varname with a nonzero detection threshold", {
+  ps <- microViz::ibd
+  result <- ps_calc_richness(ps, "unique", detection = 1, varname = "richness_1")
+
+  metadata <- phyloseq::sample_data(result)
+  expected <- rowSums(otu_get(ps) > 1)
+  expect_equal(metadata[["richness_1"]], unname(expected[rownames(metadata)]))
+})
+
+test_that("ps_calc_richness rejects multiple detection thresholds", {
+  expect_error(
+    ps_calc_richness(microViz::ibd, "unique", detection = c(0, 1)),
+    "`detection` must be a single numeric threshold"
+  )
+})
+
 test_that("microbiome chao1 results don't change", {
 
   # see https://github.com/microbiome/microbiome/issues/150
