@@ -34,7 +34,8 @@ ps_calc_richness(
 
 - detection:
 
-  Detection threshold. Used for the "observed" index.
+  A single numeric threshold used only when `index = "observed"`. Only
+  taxa with abundance strictly greater than this threshold are counted.
 
 - varname:
 

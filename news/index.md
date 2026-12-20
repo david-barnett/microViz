@@ -1,5 +1,14 @@
 # Changelog
 
+## microViz 0.13.4
+
+- [`ps_calc_richness()`](https://david-barnett.github.io/microViz/reference/ps_calc_richness.md)
+  now honours `varname` when `detection` is nonzero
+  ([\#183](https://github.com/david-barnett/microViz/issues/183)). It
+  now accepts one detection threshold per call. To compare thresholds,
+  call the function once per threshold with a distinct `varname` each
+  time.
+
 ## microViz 0.13.3
 
 - Docs:
