@@ -59,6 +59,35 @@ test_that("ord_plot reports unavailable axes for a one-dimensional PCA", {
   expect_error(ord_plot(ord), "Requested axes 1 and 2, but only 1 axis is available")
 })
 
+test_that("ord_plot can reverse NMDS axes but rejects a missing third axis", {
+  withr::local_seed(206)
+  distances <- ps %>%
+    ps_filter(dplyr::row_number() <= 25) %>%
+    dist_calc("bray")
+  # phyloseq prints the NMDS optimisation trace for precomputed distances.
+  invisible(capture.output(ord <- ord_calc(distances, "NMDS")))
+
+  site_scores <- vegan::scores(ord_get(ord), display = "sites")
+  points <- ggplot2::layer_data(ord_plot(ord, axes = c(2, 1)))
+  expect_equal(points$x, unname(site_scores[, 2]))
+  expect_equal(points$y, unname(site_scores[, 1]))
+
+  # vegan silently omits axis 3. ord_plot should fail before ggplot renders.
+  expect_error(ord_plot(ord, axes = c(2, 3)), "Requested axes 2 and 3, but only 2 axes")
+})
+
+test_that("ord_plot can skip DCA axis 2 but rejects a missing fifth axis", {
+  ord <- ps %>% tax_agg("unique") %>% ord_calc("DCA", verbose = FALSE)
+
+  site_scores <- vegan::scores(ord_get(ord), display = "sites")
+  points <- ggplot2::layer_data(ord_plot(ord, axes = c(1, 3)))
+  expect_equal(points$x, unname(site_scores[, 1]))
+  expect_equal(points$y, unname(site_scores[, 3]))
+
+  # Report the four available axes instead of a subscript error from vegan.
+  expect_error(ord_plot(ord, axes = c(4, 5)), "Requested axes 4 and 5, but only 4 axes")
+})
+
 # RDA ------------------------
 
 p <- suppressMessages(
