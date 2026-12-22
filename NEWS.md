@@ -1,3 +1,8 @@
+# microViz 0.13.6
+
+- Improved `comp_barplot()` documentation and examples, and revised the
+  composition barplot vignette.
+
 # microViz 0.13.5
 
 - `ord_plot()` now gives a clearer error when you select an axis that
