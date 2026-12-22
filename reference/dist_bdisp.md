@@ -160,8 +160,8 @@ PERM <- testDist %>%
     n_processes = 1, n_perms = 99
   )
 #> Dropping samples with missings: 4
-#> 2026-12-20 12:45:06.163032 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-20 12:45:06.284711 - Finished PERMANOVA
+#> 2026-12-22 22:58:24.280837 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-22 22:58:24.405178 - Finished PERMANOVA
 str(PERM, max.level = 1)
 #> Formal class 'psExtra' [package "microViz"] with 15 slots
 

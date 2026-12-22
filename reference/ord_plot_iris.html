@@ -17,7 +17,7 @@ Best paired with ordination plot made from same ord_calc output."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">microViz</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -157,35 +157,35 @@ and the other set of scores is left unscaled (from ?vegan::scores.cca)</p></dd>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Arguments passed on to <code><a href="comp_barplot.html">comp_barplot</a></code></p><dl><dt><code>merge_other</code></dt>
-<dd><p>if FALSE, taxa coloured/filled as "other" remain distinct,
-and so can have bar outlines drawn around them</p></dd>
+<dd><p>Taxa beyond the first <code>n_taxa</code> share a fill colour and are labelled "Other".</p><ul><li><p><code>TRUE</code> (default) combines these taxa into a single segment per bar.</p></li>
+<li><p><code>FALSE</code> draws them separately, allowing bar outlines to reveal the
+diversity of taxa within "Other".</p></li>
+</ul></dd>
 
     <dt><code>bar_width</code></dt>
-<dd><p>default 1 avoids random gapping otherwise seen with many samples
-(set to less than 1 to introduce gaps between samples)</p></dd>
+<dd><p>Width of each bar. Use a value below <code>1</code> to leave gaps between bars.</p></dd>
 
     <dt><code>bar_outline_colour</code></dt>
-<dd><p>line colour separating taxa and samples (use NA for no outlines)</p></dd>
+<dd><p>Colour of the lines separating taxa and samples. Use <code>NA</code> to remove outlines.</p></dd>
 
     <dt><code>bar_outline_width</code></dt>
-<dd><p>width of line separating taxa and samples
-(for no outlines set bar_outline_colour = NA)</p></dd>
+<dd><p>Width of the lines separating taxa and samples.</p></dd>
 
     <dt><code>tax_transform_for_plot</code></dt>
-<dd><p>default "compositional" draws proportions of total counts per sample,
-but you could reasonably use another transformation,
-e.g. "identity", if you have truly quantitative microbiome profiling data</p></dd>
+<dd><p>Transformation used to set bar heights. The default <code>"compositional"</code>
+shows relative abundances within each sample. Use <code>"identity"</code> to plot
+the supplied abundances directly.</p></dd>
 
     <dt><code>interactive</code></dt>
-<dd><p>creates plot suitable for use with ggiraph</p></dd>
+<dd><p>Set to <code>TRUE</code> to add taxon tooltips for use with <code><a href="https://davidgohel.github.io/ggiraph/reference/girafe.html" class="external-link">ggiraph::girafe()</a></code>.</p></dd>
 
     <dt><code>max_taxa</code></dt>
-<dd><p>maximum distinct taxa groups to show
-(only really useful for limiting complexity of interactive plots
-e.g. within ord_explore)</p></dd>
+<dd><p>Positive integer. When <code>merge_other = FALSE</code>, this limits the number of
+segments per bar and must exceed <code>n_taxa</code> to leave room for "Other".
+Taxa beyond the limit are combined into the last segment.</p></dd>
 
     <dt><code>other_name</code></dt>
-<dd><p>name for other taxa after N</p></dd>
+<dd><p>Label for taxa outside the first <code>n_taxa</code>. Defaults to <code>"Other"</code>.</p></dd>
 
 
 </dl></dd>

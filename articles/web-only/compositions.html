@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../../index.html">microViz</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,22 +103,24 @@
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com" class="external-link">patchwork</a></span><span class="op">)</span> <span class="co"># for arranging groups of plots</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html" class="external-link">opts_chunk</a></span><span class="op">$</span><span class="fu">set</span><span class="op">(</span>fig.height <span class="op">=</span> <span class="fl">6</span>, fig.width <span class="op">=</span> <span class="fl">9</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># get example phyloseq data from corncob package and tidy up</span></span>
+<code class="sourceCode R"><span><span class="co"># Filter rare taxa, repair taxonomic labels and validate the IBD data</span></span>
 <span><span class="va">pseq</span> <span class="op">&lt;-</span> <span class="fu">microViz</span><span class="fu">::</span><span class="va"><a href="../../reference/ibd.html">ibd</a></span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/tax_filter.html">tax_filter</a></span><span class="op">(</span>min_prevalence <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/tax_fix.html">tax_fix</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/phyloseq_validate.html">phyloseq_validate</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>The <code>comp_barplot</code> function allows you to visualize the
-taxonomic compositions of your microbiome samples in a flexible,
-scalable, group-able, and visually appealing way.</p>
+<p>Use <code><a href="../../reference/comp_barplot.html">comp_barplot()</a></code> to compare microbial compositions
+across samples. Start with a <a href="#quick-example-barplot">simple
+barplot</a>, then explore <a href="#customising-the-barplot">colours and
+taxon selection</a>, <a href="#pooling-faceting-or-grouping">ways to
+compare groups</a> or <a href="#sorting-the-barplot">sample
+ordering</a>.</p>
 <div class="section level2">
 <h2 id="quick-example-barplot">Quick example barplot<a class="anchor" aria-label="anchor" href="#quick-example-barplot"></a>
 </h2>
-<p>Visualize the top Genera across all the female samples from this
-inflammatory bowel disease study dataset. The order of the samples is
-automatically set by their “bray”-curtis dissimilarity.</p>
-<p>By default, the top 8 taxa are shown. These taxa are chosen by their
-total count abundance across all plotted samples.</p>
+<p>Each bar shows the relative abundances of genera in one sample from a
+female participant in an inflammatory bowel disease study. By default,
+the eight genera with the highest total counts across these samples get
+their own colours. The rest share a single “Other” segment.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">gender</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
@@ -146,33 +148,27 @@ comment alongside each argument for an explanation of its effect.</p>
 <span>    n_taxa <span class="op">=</span> <span class="fl">15</span>, <span class="co"># give more taxa unique colours</span></span>
 <span>    taxon_renamer <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html" class="external-link">str_replace_all</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"_"</span>, <span class="st">" "</span><span class="op">)</span>, <span class="co"># remove underscores</span></span>
 <span>    other_name <span class="op">=</span> <span class="st">"Other genera"</span>, <span class="co"># set custom name for the "other" category</span></span>
-<span>    merge_other <span class="op">=</span> <span class="cn">FALSE</span>, <span class="co"># split the "Other" category to display alpha diversity</span></span>
+<span>    merge_other <span class="op">=</span> <span class="cn">FALSE</span>, <span class="co"># show separate segments within "Other genera"</span></span>
 <span>    bar_width <span class="op">=</span> <span class="fl">0.7</span>, <span class="co"># reduce the bar width to 70% of one row</span></span>
 <span>    bar_outline_colour <span class="op">=</span> <span class="st">"grey5"</span> <span class="co"># is the default (use NA to remove outlines)</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="compositions_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="864"></p>
-<p><strong>Other notes:</strong></p>
-<ul>
-<li>Dissimilarity is calculated using only the visibly distinct taxa, to
-optimize sorting for visual similarity. You can change this by setting
-<code>order_with_all_taxa = TRUE</code>, to always use all taxa for
-similarity sorting.</li>
-<li>The colour palette is important, to allow (adjacent) taxa to be
-distinguished. The palette microViz uses is generated by the
-<code>distinct_palette</code> function, which starts with the Paired and
-Dark2 palettes from ColorBrewer and continues with further distinct
-colours generated at <a href="http://medialab.github.io/iwanthue/" class="external-link uri">http://medialab.github.io/iwanthue/</a> (all colors, soft
-k-means).</li>
-</ul>
+<p>Here the genera in “Other genera” share a colour but contribute
+separately to the <a href="#sorting-by-similarity">similarity
+calculation</a>. With the default <code>merge_other = TRUE</code>, they
+contribute as one group.</p>
 </div>
 <div class="section level3">
 <h3 id="colour-palette-customisation">Colour palette customisation<a class="anchor" aria-label="anchor" href="#colour-palette-customisation"></a>
 </h3>
-<p>You can use the <code><a href="../../reference/tax_palette.html">tax_palette()</a></code> function to help create a
-custom colour palette for use in (multiple) barplots. Try to ensure you
-assign a colour for every taxon you expect to see separately on your
-barplot.</p>
+<p>The order of colours can make neighbouring segments easier to
+distinguish. The default palette from <code><a href="../../reference/distinct_palette.html">distinct_palette()</a></code>
+starts with pairs of light and dark shades from ColorBrewer’s Paired
+palette, followed by Dark2 and additional colours from <a href="http://medialab.github.io/iwanthue/" class="external-link">iWantHue</a>.</p>
+<p>Use <code><a href="../../reference/tax_palette.html">tax_palette()</a></code> to create a named palette you can
+reuse across plots. Include a colour for each taxon you want to show
+separately.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">myPal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/tax_palette.html">tax_palette</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pseq</span>, rank <span class="op">=</span> <span class="st">"Genus"</span>, n <span class="op">=</span> <span class="fl">25</span>, pal <span class="op">=</span> <span class="st">"greenArmytage"</span>,</span>
@@ -215,11 +211,10 @@ function, such as <code>prev</code> for prevalence.</p>
 <div class="section level3">
 <h3 id="customising-taxa-order">Customising taxa order<a class="anchor" aria-label="anchor" href="#customising-taxa-order"></a>
 </h3>
-<p>It is easy (since microViz version 0.9.6) to set a custom order of
-taxa to display with <code>comp_barplot</code>. For example you might be
-particularly interested in the abundance of Proteobacteria genera in
-your samples, and want them to appear first, regardless of their overall
-abundance.</p>
+<p>Supply a vector of taxon names to put those taxa first. For example
+you might be particularly interested in the abundance of Proteobacteria
+genera in your samples, and want them to appear first, regardless of
+their overall abundance.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">interestingGenera</span> <span class="op">&lt;-</span> <span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/tax_select.html">tax_select</a></span><span class="op">(</span><span class="st">"Proteobacteria"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
@@ -236,7 +231,7 @@ abundance.</p>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
 <span>    tax_level <span class="op">=</span> <span class="st">"Genus"</span>, n_taxa <span class="op">=</span> <span class="fl">10</span>, merge_other <span class="op">=</span> <span class="cn">FALSE</span>, other_name <span class="op">=</span> <span class="st">"Other"</span>,</span>
 <span>    palette <span class="op">=</span> <span class="fu"><a href="../../reference/distinct_palette.html">distinct_palette</a></span><span class="op">(</span><span class="fl">10</span>, pal <span class="op">=</span> <span class="st">"kelly"</span>, add <span class="op">=</span> <span class="st">"grey90"</span><span class="op">)</span>,</span>
-<span>    tax_order <span class="op">=</span> <span class="va">interestingGenera</span> <span class="co"># this is the reordering magic</span></span>
+<span>    tax_order <span class="op">=</span> <span class="va">interestingGenera</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="compositions_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="864"></p>
@@ -244,9 +239,9 @@ abundance.</p>
 <div class="section level3">
 <h3 id="custom-taxa-order-and-colour-palette">Custom taxa order and colour palette<a class="anchor" aria-label="anchor" href="#custom-taxa-order-and-colour-palette"></a>
 </h3>
-<p>Customising taxa order and colour palette are often needed together.
-The pair nicely as you can use the names from a custom palette to fix
-the taxa order.</p>
+<p>To put <em>Prevotella</em> first while keeping the colours in their
+original order, change the names on the palette. Then reuse the named
+palette so each genus has the same colour across plots.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">customPal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/tax_palette.html">tax_palette</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pseq</span>, rank <span class="op">=</span> <span class="st">"Genus"</span>, pal <span class="op">=</span> <span class="st">"kelly"</span>, n <span class="op">=</span> <span class="fl">20</span>, add <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Other <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span>
@@ -293,13 +288,12 @@ set don’t appear in its legend.</p>
 <div class="section level3">
 <h3 id="merging-phyloseq-objects-to-compare-them">Merging phyloseq objects to compare them<a class="anchor" aria-label="anchor" href="#merging-phyloseq-objects-to-compare-them"></a>
 </h3>
-<p>The best way to create harmonised barcharts for two (or more)
-separate datasets (e.g. your data and a public dataset) is to merge the
-datasets. Often the data generation methods (e.g. primer sets) won’t
-match, making ASV or species-level merging impossible (or not
-advisable).</p>
-<p>You can still try merging at a higher taxonomic rank, such as Class,
-for comparison.</p>
+<p>To compare microbial compositions across studies, it helps to show
+the same taxa in the same colours. One way to do this is to aggregate
+both datasets at a common taxonomic rank, such as Class, and merge
+them.</p>
+<p>Differences in methods, such as primer choice, may still affect the
+observed abundances.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dataset1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">pseq</span>, <span class="va">gender</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span></span>
 <span><span class="va">dataset2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">shao19</span>, <span class="va">family_role</span> <span class="op">==</span> <span class="st">"mother"</span>, <span class="va">age</span> <span class="op">==</span> <span class="fl">38</span><span class="op">)</span></span>
@@ -332,7 +326,8 @@ plot.</p>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span><span class="st">"class"</span>, facet_by <span class="op">=</span> <span class="st">"dataset"</span>, n_taxa <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="compositions_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="864"></p>
-<p>Or we could plot them as separate plots with the group argument.</p>
+<p>Use <code>group_by</code> to return a separate plot for each
+dataset.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plots</span> <span class="op">&lt;-</span> <span class="va">combined</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span><span class="st">"class"</span>, n_taxa <span class="op">=</span> <span class="fl">12</span>, group_by <span class="op">=</span> <span class="st">"dataset"</span><span class="op">)</span></span>
 <span></span>
@@ -363,8 +358,8 @@ order.</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="compositions_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="864"></p>
-<p>Another way to do this is by reordering the names of a custom
-palette, like this:</p>
+<p>To show genera in alphabetical order while keeping the palette’s
+colour sequence, sort just the names.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># don't add an "Other" colour for now</span></span>
 <span><span class="va">alphaPal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/tax_palette.html">tax_palette</a></span><span class="op">(</span><span class="va">pseq</span>, pal <span class="op">=</span> <span class="st">"kelly"</span>, rank <span class="op">=</span> <span class="st">"Genus"</span>, n <span class="op">=</span> <span class="fl">12</span>, add <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
@@ -463,33 +458,41 @@ shades of the hue specified by Family (or another low rank).</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="averages-faceting-or-grouping">Averages, faceting or grouping?<a class="anchor" aria-label="anchor" href="#averages-faceting-or-grouping"></a>
+<h2 id="pooling-faceting-or-grouping">Pooling, faceting or grouping?<a class="anchor" aria-label="anchor" href="#pooling-faceting-or-grouping"></a>
 </h2>
 <div class="section level3">
-<h3 id="averaging-compositions">Averaging compositions<a class="anchor" aria-label="anchor" href="#averaging-compositions"></a>
+<h3 id="pooling-counts">Pooling counts<a class="anchor" aria-label="anchor" href="#pooling-counts"></a>
 </h3>
-<p>Sometimes, to compare microbial compositions across groups, average
-compositions are presented. However that “group-averaging” approach
-hides a lot of within-group variation, as well as any imbalance in group
-sizes.</p>
+<p>I generally recommend plotting individual samples. Pooling counts or
+averaging sample proportions to show one bar per group hides both the
+variation within each group and any imbalance in group sizes. The
+resulting bar may look very different from any individual sample.</p>
+<p>Here we use <code><a href="https://rdrr.io/pkg/phyloseq/man/merge_samples-methods.html" class="external-link">phyloseq::merge_samples()</a></code> to sum the counts
+across samples in each group. <code><a href="../../reference/comp_barplot.html">comp_barplot()</a></code> then displays
+the relative abundances of the pooled counts. Samples with higher
+sequencing depth therefore contribute more to the pooled
+composition.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../../reference/ps_select.html">ps_select</a></span><span class="op">(</span><span class="va">age</span>, <span class="va">DiseaseState</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span> <span class="co"># avoids lots of phyloseq::merge_samples warnings</span></span>
+<span>  <span class="fu"><a href="../../reference/ps_select.html">ps_select</a></span><span class="op">(</span><span class="va">age</span>, <span class="va">DiseaseState</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span>DiseaseState <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">DiseaseState</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">DiseaseState</span> <span class="op">!=</span> <span class="st">"IBDundef"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu">phyloseq</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/phyloseq/man/merge_samples-methods.html" class="external-link">merge_samples</a></span><span class="op">(</span>group <span class="op">=</span> <span class="st">"DiseaseState"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span>tax_level <span class="op">=</span> <span class="st">"Genus"</span>, n_taxa <span class="op">=</span> <span class="fl">12</span>, bar_width <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in asMethod(object): NAs introduced by coercion</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
+<span>    tax_level <span class="op">=</span> <span class="st">"Genus"</span>, n_taxa <span class="op">=</span> <span class="fl">15</span>, bar_width <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>    sample_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CD"</span>, <span class="st">"nonIBD"</span>, <span class="st">"UC"</span><span class="op">)</span> <span class="co"># bottom to top after coord_flip()</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
 <p><img src="compositions_files/figure-html/unnamed-chunk-23-1.png" class="r-plt" alt="" width="864"></p>
+<p><em>Escherichia/Shigella</em> accounts for about 14% of the pooled
+counts in the ulcerative colitis (UC) group. How typical is that figure
+for an individual UC sample?</p>
 </div>
 <div class="section level3">
 <h3 id="faceting">Faceting<a class="anchor" aria-label="anchor" href="#faceting"></a>
 </h3>
-<p>Faceting is where you show each group on a small subplot.</p>
-<p>In the plot below can you see that at minority of UC samples have a
-high abundance of Escherichia/Shigella or Streptococcus. The merged bars
-above might have misled you into thinking all UC samples had somewhat
-increased abundances of these taxa.</p>
+<p>Use <code>facet_by</code> to show one bar per sample in a separate
+panel for each group. Look at the UC panel first.</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">DiseaseState</span> <span class="op">!=</span> <span class="st">"IBDundef"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span> <span class="co"># only one sample in this group</span></span>
@@ -503,10 +506,11 @@ increased abundances of these taxa.</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="compositions_files/figure-html/unnamed-chunk-24-1.png" class="r-plt" alt="" width="864"></p>
-<p>Instead of using the <code>facet_by</code> argument in
-<code>comp_barplot</code> you can have more control over faceting by
-doing it yourself afterwards. You can use facet_grid to create row
-facets.</p>
+<p>In 22 of the 43 UC samples, <em>Escherichia/Shigella</em> accounts
+for less than 1% of the counts. In one sample it accounts for nearly
+83%. The pooled bar hides that variation.</p>
+<p>To give each group a row with space proportional to its sample count,
+add <code><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid()</a></code> to the plot.</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">DiseaseState</span> <span class="op">!=</span> <span class="st">"IBDundef"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span> <span class="co"># only one sample in this group</span></span>
@@ -520,7 +524,7 @@ facets.</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span></span>
 <span>    rows <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">DiseaseState</span><span class="op">)</span>,</span>
-<span>    scales <span class="op">=</span> <span class="st">"free"</span>, space <span class="op">=</span> <span class="st">"free"</span> <span class="co"># these options are critically important!</span></span>
+<span>    scales <span class="op">=</span> <span class="st">"free"</span>, space <span class="op">=</span> <span class="st">"free"</span> <span class="co"># give larger groups more space</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, axis.ticks.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -529,16 +533,12 @@ facets.</p>
 <div class="section level3">
 <h3 id="grouping">Grouping<a class="anchor" aria-label="anchor" href="#grouping"></a>
 </h3>
-<p>For even greater control than faceting, <code>comp_barplot</code>
-allows you to generate separate ggplot objects for each group, whilst
-maintaining the same taxa colour scheme.</p>
-<p>You can assemble these plots into one figure with, for example, the
-<code>patchwork</code> package, or keep them separate.</p>
-<p><em>Note that the ordering of the samples may differ between facet
-and group_by approaches. In the group_by method, the ordering of the
-samples by similarity is done separately for each group, whereas in the
-facet_by method, similarity-based ordering is done with all samples and
-then the samples are separated by facet afterwards.</em></p>
+<p>Use <code>group_by</code> to return a separate ggplot for each group
+with consistent taxon colours. You can keep the plots separate or
+combine them with <code>patchwork</code>.</p>
+<p>With <code>facet_by</code>, samples are ordered by similarity across
+the whole dataset. With <code>group_by</code>, samples are ordered
+independently within each group.</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plot_list</span> <span class="op">&lt;-</span> <span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">DiseaseState</span> <span class="op">!=</span> <span class="st">"IBDundef"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
@@ -548,11 +548,18 @@ then the samples are separated by facet afterwards.</em></p>
 <span><span class="va">patch</span> <span class="op">&lt;-</span> <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html" class="external-link">wrap_plots</a></span><span class="op">(</span><span class="va">plot_list</span>, nrow <span class="op">=</span> <span class="fl">1</span>, guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span>
 <span><span class="va">patch</span> <span class="op">&amp;</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># make all plots horizontal (note: use &amp; instead of +)</span></span></code></pre></div>
 <p><img src="compositions_files/figure-html/unnamed-chunk-26-1.png" class="r-plt" alt="" width="864"></p>
-<p>Notice how you can theme all plots with the <code>&amp;</code>
-operator.</p>
+<p>To change just one plot, use <code>[[</code> to extract it and put it
+back after editing. For example, reverse the sample order in the second
+plot. Samples are mapped to the x-axis before <code><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip()</a></code>
+turns the bars sideways.</p>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">patch</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">patch</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html" class="external-link">scale_x_discrete</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="va">rev</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Scale for <span style="color: #00BB00;">x</span> is already present.</span></span>
+<span><span class="co">#&gt; Adding another scale for <span style="color: #00BB00;">x</span>, which will replace the existing scale.</span></span></code></pre></div>
+<p>Use <code>&amp;</code> to apply the same theme to all plots.</p>
 <p>See <a href="https://patchwork.data-imaginist.com/index.html" class="external-link uri">https://patchwork.data-imaginist.com/index.html</a> for more
 examples of arranging multiple plots.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patch</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
@@ -561,10 +568,10 @@ examples of arranging multiple plots.</p>
 <span>  <span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://patchwork.data-imaginist.com/reference/plot_annotation.html" class="external-link">plot_annotation</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Microbial composition across disease groups"</span>,</span>
-<span>    caption <span class="op">=</span> <span class="st">"Caption: patchwork is a great package!"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Each bar represents one sample."</span>,</span>
 <span>    theme <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">14</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-27-1.png" class="r-plt" alt="" width="864"></p>
+<p><img src="compositions_files/figure-html/unnamed-chunk-28-1.png" class="r-plt" alt="" width="864"></p>
 </div>
 </div>
 <div class="section level2">
@@ -576,95 +583,90 @@ examples of arranging multiple plots.</p>
 <p>Sorting the samples on compositional barplots by similarity can make
 patterns in the data much easier to see. Check out this unsorted version
 of the first barplot in this article.</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">gender</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span>tax_level <span class="op">=</span> <span class="st">"Genus"</span>, sample_order <span class="op">=</span> <span class="st">"asis"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Unsorted barcharts are hard to read!"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-28-1.png" class="r-plt" alt="" width="864"></p>
-<p>You can play with the dissimilarity measure (set in
-<code>sample_order</code> argument) and <code>seriate_method</code> if
-you like, but the defaults (Bray Curtis and OLO Ward) seem to work
-pretty well most of the time.</p>
-<p>When sorting samples by similarity, the default is to treat the
-“other” taxa as one group, i.e. when <code>merge_other = TRUE</code> and
-<code>order_with_all_taxa = FALSE</code>.</p>
-<p>If you set <code>order_with_all_taxa = TRUE</code>, samples are
-sorted BEFORE merging taxa. The resulting sample order is then the same
-as when <code>merge_other = FALSE</code>.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Samples in their original order"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="compositions_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="" width="864"></p>
+<p>Bray–Curtis dissimilarity and Ward’s clustering with optimal leaf
+ordering generally work well. Try other combinations with
+<code>sample_order</code> and <code>seriate_method</code>.</p>
+<p>By default, samples are ordered by similarity after merging taxa into
+“Other”. Changing <code>n_taxa</code> can therefore change the sample
+order.</p>
+<p>Compare the default with ordering before merging
+(<code>order_with_all_taxa = TRUE</code>) and keeping taxa separate
+(<code>merge_other = FALSE</code>). Here the last two plots have the
+same sample order.</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">gender</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span>tax_level <span class="op">=</span> <span class="st">"Genus"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Samples sorted AFTER merging 'other' taxa"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="" width="864"></p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<p><img src="compositions_files/figure-html/unnamed-chunk-30-1.png" class="r-plt" alt="" width="864"></p>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">gender</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span>tax_level <span class="op">=</span> <span class="st">"Genus"</span>, order_with_all_taxa <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Samples sorted BEFORE merging 'other' taxa"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-30-1.png" class="r-plt" alt="" width="864"></p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<p><img src="compositions_files/figure-html/unnamed-chunk-31-1.png" class="r-plt" alt="" width="864"></p>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">gender</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span>tax_level <span class="op">=</span> <span class="st">"Genus"</span>, merge_other <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"'other' taxa not merged"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-31-1.png" class="r-plt" alt="" width="864"></p>
+<p><img src="compositions_files/figure-html/unnamed-chunk-32-1.png" class="r-plt" alt="" width="864"></p>
+<p><strong>Note:</strong> Sample ordering uses counts by default, even
+though the bars show relative abundances. To use relative abundances for
+ordering too, set
+<code>tax_transform_for_ordering = "compositional"</code>.</p>
 </div>
 <div class="section level3">
-<h3 id="sort-by-ordination">Sort by ordination<a class="anchor" aria-label="anchor" href="#sort-by-ordination"></a>
+<h3 id="sorting-by-one-taxon">Sorting by one taxon<a class="anchor" aria-label="anchor" href="#sorting-by-one-taxon"></a>
 </h3>
-<p>Coming soon.</p>
-</div>
-<div class="section level3">
-<h3 id="sort-by-1-taxon">Sort by 1 taxon<a class="anchor" aria-label="anchor" href="#sort-by-1-taxon"></a>
-</h3>
-<p>To study the distribution of a single taxonomic group across your
-samples, you can use <code>ps_arrange</code> (with the
-<code>.target</code> argument set to “otu_table”) and the ‘default’
-sample_order setting in <code>comp_barplot</code>.</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<p>To order samples by the relative abundance of Firmicutes, use
+<code><a href="../../reference/ps_arrange.html">ps_arrange()</a></code> on the transformed abundance table. Set
+<code>sample_order = "asis"</code> to keep that order.</p>
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pseq</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/tax_agg.html">tax_agg</a></span><span class="op">(</span><span class="st">"Phylum"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/tax_transform.html">tax_transform</a></span><span class="op">(</span><span class="st">"compositional"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_arrange.html">ps_arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">Firmicutes</span><span class="op">)</span>, .target <span class="op">=</span> <span class="st">"otu_table"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span>tax_level <span class="op">=</span> <span class="st">"Phylum"</span>, sample_order <span class="op">=</span> <span class="st">"asis"</span>, counts_warn <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-32-1.png" class="r-plt" alt="" width="864"></p>
+<p><img src="compositions_files/figure-html/unnamed-chunk-33-1.png" class="r-plt" alt="" width="864"></p>
 </div>
 <div class="section level3">
 <h3 id="sorting-by-time">Sorting by time<a class="anchor" aria-label="anchor" href="#sorting-by-time"></a>
 </h3>
-<p>Sometimes you have multiple samples from the same individuals/sites
-at several timepoints. You must first order the phyloseq by the time or
-ordering variable and then set the comp_barplot sample order to “asis”
-(as is) to keep this pre-set order. <em>The x argument is available
-since microViz 0.9.7, and allows you to specify a variable other than
-the sample name as the x aesthetic for the ggplot. This is useful for
-when you have some missing samples per timepoint or group, but want to
-fix consistent x axes scales across facets with scales =
-“fixed”.</em></p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<p>To compare repeated samples, give each infant a separate panel and
+plot age on the x-axis. With <code>x = "infant_age"</code>, the factor
+levels set the order of visits. Set them once so the days stay in
+chronological order even when we reorder the infants.</p>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"shao19"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># prepare subset of data</span></span>
+<span><span class="va">days</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">7</span>, <span class="fl">21</span><span class="op">)</span></span>
 <span><span class="va">ps</span> <span class="op">&lt;-</span> <span class="va">shao19</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span>family_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="co"># take an arbitrary smaller subset of infants and timepoints</span></span>
-<span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">family_role</span> <span class="op">==</span> <span class="st">"child"</span>, <span class="va">family_id</span> <span class="op">&lt;</span> <span class="fl">30</span>, <span class="va">infant_age</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">7</span>, <span class="fl">21</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<span>  <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">family_role</span> <span class="op">==</span> <span class="st">"child"</span>, <span class="va">family_id</span> <span class="op">&lt;</span> <span class="fl">30</span>, <span class="va">infant_age</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">days</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span>infant_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">infant_age</span>, levels <span class="op">=</span> <span class="va">days</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Add <code><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap()</a></code> separately to keep the same age
+positions in every panel, including when a visit is missing. The
+built-in <code>facet_by</code> option uses free scales.</p>
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ps</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span>infant_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">infant_age</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">infant_age</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
 <span>    tax_level <span class="op">=</span> <span class="st">"genus"</span>, sample_order <span class="op">=</span> <span class="st">"asis"</span>, bar_width <span class="op">=</span> <span class="fl">0.7</span>,</span>
-<span>    merge_other <span class="op">=</span> <span class="cn">FALSE</span>, x <span class="op">=</span> <span class="st">"infant_age"</span> <span class="co"># x argument available since microViz 0.9.7</span></span>
+<span>    merge_other <span class="op">=</span> <span class="cn">FALSE</span>, x <span class="op">=</span> <span class="st">"infant_age"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span></span>
-<span>    facets <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html" class="external-link">as_labeller</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Fam."</span>, <span class="va">.</span><span class="op">)</span><span class="op">)</span></span>
+<span>    facets <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html" class="external-link">as_labeller</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Infant"</span>, <span class="va">.</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="co"># slightly clearer axes for facets</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Age (days)"</span>, y <span class="op">=</span> <span class="st">"Relative Abundance"</span>, fill <span class="op">=</span> <span class="st">"Genus"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -672,24 +674,20 @@ fix consistent x axes scales across facets with scales =
 <span>    expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>add <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span>, <span class="co"># axis starts exactly at 0</span></span>
 <span>    labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/label_percent.html" class="external-link">label_percent</a></span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-34-1.png" class="r-plt" alt="" width="672"></p>
-<p>You can try to roughly sort subjects by their microbiome composition
-by seriating the samples up front before plotting, and then fixing the
-<strong>subject</strong> order by mutating subject into a factor,
-preserving its unique levels in their sample-sorted order.</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<p><img src="compositions_files/figure-html/unnamed-chunk-35-1.png" class="r-plt" alt="" width="672"></p>
+<p>To order infants roughly by similarity, first order the samples with
+<code><a href="../../reference/ps_seriate.html">ps_seriate()</a></code>. Each infant’s first appearance in that order
+determines the position of their panel.</p>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ps</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_seriate.html">ps_seriate</a></span><span class="op">(</span>rank <span class="op">=</span> <span class="st">"genus"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span></span>
-<span>    family_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">family_id</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    infant_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">infant_age</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">infant_age</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span>family_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">family_id</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
 <span>    tax_level <span class="op">=</span> <span class="st">"genus"</span>, sample_order <span class="op">=</span> <span class="st">"asis"</span>, bar_width <span class="op">=</span> <span class="fl">0.7</span>,</span>
-<span>    x <span class="op">=</span> <span class="st">"infant_age"</span> <span class="co"># x argument is available since microViz 0.9.7</span></span>
+<span>    x <span class="op">=</span> <span class="st">"infant_age"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span></span>
-<span>    facets <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html" class="external-link">as_labeller</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Fam."</span>, <span class="va">.</span><span class="op">)</span><span class="op">)</span></span>
+<span>    facets <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html" class="external-link">as_labeller</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Infant"</span>, <span class="va">.</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="co"># slightly clearer axes for facets</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Age (days)"</span>, y <span class="op">=</span> <span class="st">"Relative Abundance"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -697,44 +695,44 @@ preserving its unique levels in their sample-sorted order.</p>
 <span>    expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>add <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span>, <span class="co"># axis starts exactly at 0</span></span>
 <span>    labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/label_percent.html" class="external-link">label_percent</a></span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-35-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="compositions_files/figure-html/unnamed-chunk-36-1.png" class="r-plt" alt="" width="672"></p>
 <p>An alternative way to present grouped repeated samples.</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ps</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_arrange.html">ps_arrange</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span></span>
-<span>    family_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Fam"</span>, <span class="va">family_id</span><span class="op">)</span>, <span class="co"># better labels</span></span>
+<span>    family_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Infant"</span>, <span class="va">family_id</span><span class="op">)</span>, <span class="co"># better labels</span></span>
 <span>    family_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">family_id</span>, <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">family_id</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="co"># fix plot order</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
 <span>    tax_level <span class="op">=</span> <span class="st">"genus"</span>, bar_width <span class="op">=</span> <span class="fl">0.7</span>, sample_order <span class="op">=</span> <span class="st">"asis"</span>, <span class="co"># don't sort</span></span>
-<span>    x <span class="op">=</span> <span class="st">"family_id"</span> <span class="co"># x argument is available since microViz 0.9.7</span></span>
+<span>    x <span class="op">=</span> <span class="st">"family_id"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span></span>
 <span>    facets <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">infant_age</span><span class="op">)</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html" class="external-link">as_labeller</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="va">.</span>, <span class="st">"days"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    scales <span class="op">=</span> <span class="st">"fixed"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Family ID"</span>, y <span class="op">=</span> <span class="st">"Relative abundance"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Infant ID"</span>, y <span class="op">=</span> <span class="st">"Relative abundance"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>add <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="co"># axis starts exactly at 0</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="co"># slightly clearer axes for facets</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.spacing.x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">6</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span> <span class="co"># space for non-overlapping axis numbers</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-36-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="compositions_files/figure-html/unnamed-chunk-37-1.png" class="r-plt" alt="" width="768"></p>
 </div>
 <div class="section level3">
 <h3 id="faceting-by-timepoint-and-another-variable">Faceting by timepoint and another variable<a class="anchor" aria-label="anchor" href="#faceting-by-timepoint-and-another-variable"></a>
 </h3>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># prepare arbitrary subset of dataset</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"dietswap"</span>, package <span class="op">=</span> <span class="st">"microbiome"</span><span class="op">)</span></span>
 <span><span class="va">psD</span> <span class="op">&lt;-</span> <span class="va">dietswap</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="../../reference/ps_filter.html">ps_filter</a></span><span class="op">(</span><span class="va">group</span> <span class="op">==</span> <span class="st">"DI"</span><span class="op">)</span></span></code></pre></div>
 <p>Grid faceting to separate samples by timepoint and another grouping
 variable, whilst keeping subjects’ samples paired.</p>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">psD</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
 <span>    tax_level <span class="op">=</span> <span class="st">"Genus"</span>, n_taxa <span class="op">=</span> <span class="fl">10</span>, sample_order <span class="op">=</span> <span class="st">"asis"</span>,</span>
-<span>    bar_width <span class="op">=</span> <span class="fl">0.7</span>, x <span class="op">=</span> <span class="st">"subject"</span>, <span class="co"># x arg available since microViz 0.9.7</span></span>
+<span>    bar_width <span class="op">=</span> <span class="fl">0.7</span>, x <span class="op">=</span> <span class="st">"subject"</span>,</span>
 <span>    merge_other <span class="op">=</span> <span class="cn">FALSE</span>, bar_outline_colour <span class="op">=</span> <span class="st">"grey25"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span></span>
@@ -744,18 +742,16 @@ variable, whilst keeping subjects’ samples paired.</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html" class="external-link">scale_x_discrete</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="va">rev</span><span class="op">)</span> <span class="op">+</span> <span class="co"># reverses order: top-down alphabetical</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-37-1.png" class="r-plt" alt="" width="864"></p>
-<p>You can try to roughly sort subjects by their microbiome composition
-by seriating the samples up front before plotting, and then fixing the
-<strong>subject</strong> order by mutating subject into a factor,
-preserving its unique levels in their sample-sorted order.</p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<p><img src="compositions_files/figure-html/unnamed-chunk-38-1.png" class="r-plt" alt="" width="864"></p>
+<p>We can use the same first-appearance rule to order subjects roughly
+by similarity.</p>
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">psD</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_seriate.html">ps_seriate</a></span><span class="op">(</span>rank <span class="op">=</span> <span class="st">"Genus"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span>subject <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">subject</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">subject</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
 <span>    tax_level <span class="op">=</span> <span class="st">"Genus"</span>, n_taxa <span class="op">=</span> <span class="fl">10</span>, sample_order <span class="op">=</span> <span class="st">"asis"</span>,</span>
-<span>    bar_width <span class="op">=</span> <span class="fl">0.7</span>, x <span class="op">=</span> <span class="st">"subject"</span>, <span class="co"># x arg available since microViz 0.9.7</span></span>
+<span>    bar_width <span class="op">=</span> <span class="fl">0.7</span>, x <span class="op">=</span> <span class="st">"subject"</span>,</span>
 <span>    merge_other <span class="op">=</span> <span class="cn">FALSE</span>, bar_outline_colour <span class="op">=</span> <span class="st">"grey25"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span></span>
@@ -766,15 +762,15 @@ preserving its unique levels in their sample-sorted order.</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>text <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>, panel.spacing.x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-38-1.png" class="r-plt" alt="" width="864"></p>
+<p><img src="compositions_files/figure-html/unnamed-chunk-39-1.png" class="r-plt" alt="" width="864"></p>
 <p>Faceted by timepoint and <strong>grouped</strong> by nationality.</p>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">times_list</span> <span class="op">&lt;-</span> <span class="va">psD</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/ps_seriate.html">ps_seriate</a></span><span class="op">(</span>rank <span class="op">=</span> <span class="st">"Genus"</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span> <span class="co"># can help for approximate subject sorting</span></span>
 <span>  <span class="fu"><a href="../../reference/ps_mutate.html">ps_mutate</a></span><span class="op">(</span>subject <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">subject</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">subject</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../../reference/comp_barplot.html">comp_barplot</a></span><span class="op">(</span></span>
 <span>    tax_level <span class="op">=</span> <span class="st">"Genus"</span>, n_taxa <span class="op">=</span> <span class="fl">11</span>,</span>
-<span>    sample_order <span class="op">=</span> <span class="st">"asis"</span>, <span class="co"># don't bother sorting here, will be ignored</span></span>
+<span>    sample_order <span class="op">=</span> <span class="st">"asis"</span>, <span class="co"># sorting samples here won’t change the bar order</span></span>
 <span>    group_by <span class="op">=</span> <span class="st">"nationality"</span>, bar_width <span class="op">=</span> <span class="fl">0.7</span>, x <span class="op">=</span> <span class="st">"subject"</span>,</span>
 <span>    merge_other <span class="op">=</span> <span class="cn">FALSE</span>, bar_outline_colour <span class="op">=</span> <span class="st">"grey25"</span></span>
 <span>  <span class="op">)</span></span>
@@ -785,13 +781,13 @@ preserving its unique levels in their sample-sorted order.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ylab</a></span><span class="op">(</span><span class="st">"Relative abundance"</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>text <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>, panel.spacing.x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="compositions_files/figure-html/unnamed-chunk-39-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="compositions_files/figure-html/unnamed-chunk-40-1.png" class="r-plt" alt="" width="768"></p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="session-info">Session info<a class="anchor" aria-label="anchor" href="#session-info"></a>
 </h2>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://sessioninfo.r-lib.org/reference/session_info.html" class="external-link">session_info</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB; font-weight: bold;">─ Session info ───────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt;  <span style="color: #555555; font-style: italic;">setting </span> <span style="color: #555555; font-style: italic;">value</span></span></span>
@@ -803,7 +799,7 @@ preserving its unique levels in their sample-sorted order.</p>
 <span><span class="co">#&gt;  collate  C.UTF-8</span></span>
 <span><span class="co">#&gt;  ctype    C.UTF-8</span></span>
 <span><span class="co">#&gt;  tz       UTC</span></span>
-<span><span class="co">#&gt;  date     2026-12-20</span></span>
+<span><span class="co">#&gt;  date     2026-12-22</span></span>
 <span><span class="co">#&gt;  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)</span></span>
 <span><span class="co">#&gt;  quarto   NA</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -855,7 +851,7 @@ preserving its unique levels in their sample-sorted order.</p>
 <span><span class="co">#&gt;  memoise        2.0.1    <span style="color: #555555;">2021-11-26</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM</span></span></span>
 <span><span class="co">#&gt;  mgcv           1.9-4    <span style="color: #555555;">2025-11-07</span> <span style="color: #555555;">[3]</span> <span style="color: #555555;">CRAN (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  microbiome     1.34.0   <span style="color: #555555;">2026-04-28</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">Bioconduc~</span></span></span>
-<span><span class="co">#&gt;  microViz     * 0.13.5   <span style="color: #555555;">2026-12-20</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">local</span></span></span>
+<span><span class="co">#&gt;  microViz     * 0.13.6   <span style="color: #555555;">2026-12-22</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">local</span></span></span>
 <span><span class="co">#&gt;  multtest       2.68.0   <span style="color: #555555;">2026-04-28</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">Bioconduc~</span></span></span>
 <span><span class="co">#&gt;  nlme           3.1-171  <span style="color: #555555;">2026-09-01</span> <span style="color: #555555;">[3]</span> <span style="color: #555555;">CRAN (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  otel           0.3.0    <span style="color: #555555;">2026-11-07</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM</span></span></span>

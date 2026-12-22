@@ -103,42 +103,50 @@ ord_plot_iris(
 
   `merge_other`
 
-  :   if FALSE, taxa coloured/filled as "other" remain distinct, and so
-      can have bar outlines drawn around them
+  :   Taxa beyond the first `n_taxa` share a fill colour and are
+      labelled "Other".
+
+      - `TRUE` (default) combines these taxa into a single segment per
+        bar.
+
+      - `FALSE` draws them separately, allowing bar outlines to reveal
+        the diversity of taxa within "Other".
 
   `bar_width`
 
-  :   default 1 avoids random gapping otherwise seen with many samples
-      (set to less than 1 to introduce gaps between samples)
+  :   Width of each bar. Use a value below `1` to leave gaps between
+      bars.
 
   `bar_outline_colour`
 
-  :   line colour separating taxa and samples (use NA for no outlines)
+  :   Colour of the lines separating taxa and samples. Use `NA` to
+      remove outlines.
 
   `bar_outline_width`
 
-  :   width of line separating taxa and samples (for no outlines set
-      bar_outline_colour = NA)
+  :   Width of the lines separating taxa and samples.
 
   `tax_transform_for_plot`
 
-  :   default "compositional" draws proportions of total counts per
-      sample, but you could reasonably use another transformation, e.g.
-      "identity", if you have truly quantitative microbiome profiling
-      data
+  :   Transformation used to set bar heights. The default
+      `"compositional"` shows relative abundances within each sample.
+      Use `"identity"` to plot the supplied abundances directly.
 
   `interactive`
 
-  :   creates plot suitable for use with ggiraph
+  :   Set to `TRUE` to add taxon tooltips for use with
+      [`ggiraph::girafe()`](https://davidgohel.github.io/ggiraph/reference/girafe.html).
 
   `max_taxa`
 
-  :   maximum distinct taxa groups to show (only really useful for
-      limiting complexity of interactive plots e.g. within ord_explore)
+  :   Positive integer. When `merge_other = FALSE`, this limits the
+      number of segments per bar and must exceed `n_taxa` to leave room
+      for "Other". Taxa beyond the limit are combined into the last
+      segment.
 
   `other_name`
 
-  :   name for other taxa after N
+  :   Label for taxa outside the first `n_taxa`. Defaults to `"Other"`.
 
 ## Value
 

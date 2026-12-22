@@ -14,7 +14,7 @@ library(phyloseq)
 library(ggplot2)
 library(patchwork) # for combining multiple plots
 library(microViz)
-#> microViz version 0.13.5 - Copyright (C) 2021-2026 David Barnett
+#> microViz version 0.13.6 - Copyright (C) 2021-2026 David Barnett
 #> ! Website: https://david-barnett.github.io/microViz
 #> ✔ Useful?  For citation details, run: `citation("microViz")`
 #> ✖ Silence? `suppressPackageStartupMessages(library(microViz))`
@@ -577,8 +577,8 @@ shao4d_perm <- shao4d %>%
     n_processes = 1
   )
 #> Dropping samples with missings: 15
-#> 2026-12-20 12:50:43.005128 - Starting PERMANOVA with 99 perms with 1 processes
-#> 2026-12-20 12:50:43.32298 - Finished PERMANOVA
+#> 2026-12-22 23:03:52.945591 - Starting PERMANOVA with 99 perms with 1 processes
+#> 2026-12-22 23:03:53.25445 - Finished PERMANOVA
 
 shao4d_perm %>% perm_get()
 #> Permutation test for adonis under reduced model
@@ -669,11 +669,11 @@ shao4d_treeStats <- shao4d_prev10 %>%
   taxatree_models2stats(.keep_models = TRUE) %>%
   # adjust the p values for multiple testing, within each rank
   taxatree_stats_p_adjust(method = "fdr", grouping = "rank")
-#> 2026-12-20 12:50:43.644004 - modelling at rank: phylum
-#> 2026-12-20 12:50:43.765754 - modelling at rank: class
-#> 2026-12-20 12:50:43.923417 - modelling at rank: order
-#> 2026-12-20 12:50:44.145938 - modelling at rank: family
-#> 2026-12-20 12:50:44.396598 - modelling at rank: genus
+#> 2026-12-22 23:03:53.567366 - modelling at rank: phylum
+#> 2026-12-22 23:03:53.68491 - modelling at rank: class
+#> 2026-12-22 23:03:53.837472 - modelling at rank: order
+#> 2026-12-22 23:03:54.05398 - modelling at rank: family
+#> 2026-12-22 23:03:54.298615 - modelling at rank: genus
 ```
 
 ``` r
@@ -1239,7 +1239,7 @@ treePlotsSimple %>% str(max.level = 1) # just a list with a single ggplot inside
 #>  .. .. $ title: Factor w/ 1 level "Csection": 1
 #>  .. .. - attr(*, "class")= chr "gg"
 #>   ..@ meta       : list()
-#>   ..@ plot_env   : <environment: 0x55972abf9ff0>
+#>   ..@ plot_env   : <environment: 0x55f24a74f038>
 ```
 
 ``` r
@@ -1365,7 +1365,7 @@ devtools::session_info()
 #>  collate  C.UTF-8
 #>  ctype    C.UTF-8
 #>  tz       UTC
-#>  date     2026-12-20
+#>  date     2026-12-22
 #>  pandoc   3.8.3 @ /opt/hostedtoolcache/pandoc/3.8.3/x64/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -1436,7 +1436,7 @@ devtools::session_info()
 #>  memoise          2.0.1    2021-11-26 [1] RSPM
 #>  mgcv             1.9-4    2025-11-07 [3] CRAN (R 4.6.2)
 #>  microbiome       1.34.0   2026-04-28 [1] Bioconduc~
-#>  microViz       * 0.13.5   2026-12-20 [1] local
+#>  microViz       * 0.13.6   2026-12-22 [1] local
 #>  multtest         2.68.0   2026-04-28 [1] Bioconduc~
 #>  nlme             3.1-171  2026-09-01 [3] CRAN (R 4.6.2)
 #>  otel             0.3.0    2026-11-07 [1] RSPM

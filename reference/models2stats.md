@@ -97,9 +97,9 @@ lm_models <- phylo %>%
     variables = c("UC", "female", "antibiotics", "steroids", "age_scaled")
   )
 #> Proportional min_prevalence given: 0.1 --> min 7/67 samples.
-#> 2026-12-20 12:45:13.90991 - modelling at rank: Phylum
-#> 2026-12-20 12:45:14.028641 - modelling at rank: Class
-#> 2026-12-20 12:45:14.224061 - modelling at rank: Genus
+#> 2026-12-22 22:58:31.878477 - modelling at rank: Phylum
+#> 2026-12-22 22:58:31.991818 - modelling at rank: Class
+#> 2026-12-22 22:58:32.181193 - modelling at rank: Genus
 
 lm_stats <- lm_models %>% taxatree_models2stats()
 
