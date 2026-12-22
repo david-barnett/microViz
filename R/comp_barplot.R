@@ -117,9 +117,9 @@
 #' @param interactive
 #' Set to `TRUE` to add taxon tooltips for use with [ggiraph::girafe()].
 #' @param max_taxa
-#' Maximum number of segments per bar when `merge_other = FALSE`.
+#' Positive integer. When `merge_other = FALSE`, this limits the number of
+#' segments per bar and must exceed `n_taxa` to leave room for "Other".
 #' Taxa beyond the limit are combined into the last segment.
-#' Must be greater than `n_taxa` to leave room for "Other".
 #' @param other_name
 #' Label for taxa outside the first `n_taxa`. Defaults to `"Other"`.
 #' @param ...
@@ -230,8 +230,11 @@ comp_barplot <- function(ps,
   if (!rlang::is_scalar_integerish(n_taxa) || n_taxa < 1) {
     stop("n_taxa must be a positive integer")
   }
-  if (!rlang::is_scalar_integerish(max_taxa) || max_taxa <= n_taxa) {
-    stop("max_taxa must be a positive integer greater than n_taxa")
+  if (!rlang::is_scalar_integerish(max_taxa) || max_taxa < 1) {
+    stop("max_taxa must be a positive integer")
+  }
+  if (!isTRUE(merge_other) && max_taxa <= n_taxa) {
+    stop("max_taxa must be greater than n_taxa when merge_other = FALSE")
   }
   if (!rlang::is_character(sample_order)) {
     stop("sample_order must be character")

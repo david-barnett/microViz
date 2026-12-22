@@ -114,9 +114,9 @@ plotting large datasets.}
 
 \item{interactive}{Set to \code{TRUE} to add taxon tooltips for use with \code{\link[ggiraph:girafe]{ggiraph::girafe()}}.}
 
-\item{max_taxa}{Maximum number of segments per bar when \code{merge_other = FALSE}.
-Taxa beyond the limit are combined into the last segment.
-Must be greater than \code{n_taxa} to leave room for "Other".}
+\item{max_taxa}{Positive integer. When \code{merge_other = FALSE}, this limits the number of
+segments per bar and must exceed \code{n_taxa} to leave room for "Other".
+Taxa beyond the limit are combined into the last segment.}
 
 \item{other_name}{Label for taxa outside the first \code{n_taxa}. Defaults to \code{"Other"}.}
 

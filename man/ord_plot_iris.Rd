@@ -71,9 +71,9 @@ diversity of taxa within "Other".
 shows relative abundances within each sample. Use \code{"identity"} to plot
 the supplied abundances directly.}
     \item{\code{interactive}}{Set to \code{TRUE} to add taxon tooltips for use with \code{\link[ggiraph:girafe]{ggiraph::girafe()}}.}
-    \item{\code{max_taxa}}{Maximum number of segments per bar when \code{merge_other = FALSE}.
-Taxa beyond the limit are combined into the last segment.
-Must be greater than \code{n_taxa} to leave room for "Other".}
+    \item{\code{max_taxa}}{Positive integer. When \code{merge_other = FALSE}, this limits the number of
+segments per bar and must exceed \code{n_taxa} to leave room for "Other".
+Taxa beyond the limit are combined into the last segment.}
     \item{\code{other_name}}{Label for taxa outside the first \code{n_taxa}. Defaults to \code{"Other"}.}
   }}
 }
