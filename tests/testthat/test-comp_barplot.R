@@ -14,11 +14,37 @@ test_that("comp_barplot throws correct errors", {
     regexp = "n_taxa must be a positive integer"
   )
   expect_error(
-    object = comp_barplot(dietswap, tax_level = "Genus", max_taxa = 5),
-    regexp = "max_taxa must be a positive integer, and not lower than n_taxa"
+    object = comp_barplot(dietswap, tax_level = "Genus", max_taxa = 0),
+    regexp = "max_taxa must be a positive integer"
   )
 })
 
+test_that("max_taxa does not limit the named taxa when Other is merged", {
+  expected <- c(tax_top(dietswap, rank = "Genus", n = 2), "Other")
+  for (limit in c(1, 2)) {
+    p <- comp_barplot(
+      dietswap, tax_level = "Genus", n_taxa = 2, max_taxa = limit,
+      sample_order = "asis"
+    )
+    expect_equal(levels(p$data$Genus), expected)
+  }
+})
+
+test_that("max_taxa must leave room for Other when merge_other = FALSE", {
+  expect_error(
+    comp_barplot(
+      dietswap, tax_level = "Genus", n_taxa = 2, max_taxa = 2,
+      merge_other = FALSE, sample_order = "asis"
+    ),
+    "max_taxa must be greater than n_taxa when merge_other = FALSE"
+  )
+
+  p <- comp_barplot(
+    dietswap, tax_level = "Genus", n_taxa = 2, max_taxa = 3,
+    merge_other = FALSE, sample_order = "asis"
+  )
+  expect_equal(levels(p$data$Genus), c(tax_top(dietswap, rank = "Genus", n = 2), "Other"))
+})
 
 # manual taxa ordering -------------------------------------------------------
 

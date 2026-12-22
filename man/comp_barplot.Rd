@@ -2,7 +2,7 @@
 % Please edit documentation in R/comp_barplot.R
 \name{comp_barplot}
 \alias{comp_barplot}
-\title{Plot (grouped and ordered) compositional barplots}
+\title{Plot microbial compositions as stacked bar charts}
 \usage{
 comp_barplot(
   ps,
@@ -33,211 +33,204 @@ comp_barplot(
 )
 }
 \arguments{
-\item{ps}{phyloseq object}
+\item{ps}{A phyloseq object, usually containing counts.}
 
-\item{tax_level}{taxonomic aggregation level (from rank_names(ps))}
+\item{tax_level}{Taxonomic rank to plot, e.g. \code{"Genus"}. Use \code{"unique"} to plot individual
+taxa without aggregation.}
 
-\item{n_taxa}{how many taxa to show distinct colours for (all others grouped into "Other")}
+\item{n_taxa}{Number of taxa to colour individually, starting with the first in
+\code{tax_order}. Remaining taxa share the colour labelled "Other" by default.}
 
-\item{tax_order}{order of taxa within the bars, either a function for tax_sort (e.g. sum),
-or a vector of (all) taxa names at tax_level to set order manually}
-
-\item{merge_other}{if FALSE, taxa coloured/filled as "other" remain distinct,
-and so can have bar outlines drawn around them}
-
-\item{taxon_renamer}{function that takes taxon names and returns modified names for legend}
-
-\item{sample_order}{vector of sample names;
-or any distance measure in dist_calc that doesn't require phylogenetic tree;
-or "asis" for the current order as is returned by phyloseq::sample_names(ps)}
-
-\item{order_with_all_taxa}{if TRUE, this will always use all taxa (not just the top n_taxa)
-to calculate any distances needed for sample ordering}
-
-\item{label}{name of variable to use for labelling samples, or "SAMPLE" for sample names}
-
-\item{group_by}{splits dataset by this variable (must be categorical)
+\item{tax_order}{Order of taxa in the bars and legend.
 \itemize{
-\item resulting in a list of plots, one for each level of the group_by variable.
+\item \code{sum} (default) orders taxa by total abundance across all samples, highest first.
+\item Supply another function, e.g. \code{median}, to change how taxa are ranked.
+\item Supply a vector of two or more taxon names to put those taxa first,
+in the specified order.
+\item Use \code{"asis"} to retain the current taxon order.
+}
+
+See also \code{\link[=tax_sort]{tax_sort()}} and \code{\link[=tax_reorder]{tax_reorder()}}.}
+
+\item{merge_other}{Taxa beyond the first \code{n_taxa} share a fill colour and are labelled "Other".
+\itemize{
+\item \code{TRUE} (default) combines these taxa into a single segment per bar.
+\item \code{FALSE} draws them separately, allowing bar outlines to reveal the
+diversity of taxa within "Other".
 }}
 
-\item{facet_by}{facets plots by this variable (must be categorical). If group_by is also set
-the faceting will occur separately in the plot for each group.}
+\item{taxon_renamer}{Function that changes taxon names in the legend, e.g. \code{toupper}.}
 
-\item{bar_width}{default 1 avoids random gapping otherwise seen with many samples
-(set to less than 1 to introduce gaps between samples)}
+\item{sample_order}{Order of samples when \code{x = "SAMPLE"}.
+\itemize{
+\item \code{"bray"} (default) orders samples by Bray–Curtis dissimilarity.
+\item Choose another distance measure from \code{\link[=dist_calc]{dist_calc()}} that does not
+require a phylogenetic tree.
+\item Use \code{"asis"} to keep the current sample order, e.g. after \code{\link[=ps_arrange]{ps_arrange()}}.
+\item For a custom order, supply a character vector of all sample names
+in the desired order.
+}}
 
-\item{bar_outline_colour}{line colour separating taxa and samples (use NA for no outlines)}
+\item{order_with_all_taxa}{If \code{TRUE}, order samples by similarity before merging taxa into "Other",
+so changing \code{n_taxa} leaves the sample order unchanged.}
 
-\item{bar_outline_width}{width of line separating taxa and samples
-(for no outlines set bar_outline_colour = NA)}
+\item{label}{With \code{x = "SAMPLE"}, use sample names (default), supply the name of a
+sample variable to change the labels, or use \code{NULL} to hide them.}
 
-\item{palette}{palette for taxa fill colours}
+\item{group_by}{Name of a categorical sample variable. Returns a list of separate plots,
+one per group, with consistent taxon colours. Similarity-based ordering
+is calculated within each group.}
 
-\item{tax_transform_for_ordering}{transformation of taxa values used before ordering samples by similarity}
+\item{facet_by}{Name of a categorical sample variable used to split each plot into panels.
+Samples are ordered before the plot is split.}
 
-\item{tax_transform_for_plot}{default "compositional" draws proportions of total counts per sample,
-but you could reasonably use another transformation,
-e.g. "identity", if you have truly quantitative microbiome profiling data}
+\item{bar_width}{Width of each bar. Use a value below \code{1} to leave gaps between bars.}
 
-\item{seriate_method}{name of any ordering method suitable for distance matrices
-(see ?seriation::seriate)}
+\item{bar_outline_colour}{Colour of the lines separating taxa and samples. Use \code{NA} to remove outlines.}
 
-\item{keep_all_vars}{FALSE may speed up internal melting with ps_melt for large phyloseq objects
-but TRUE is required for some post-hoc plot customisation}
+\item{bar_outline_width}{Width of the lines separating taxa and samples.}
 
-\item{interactive}{creates plot suitable for use with ggiraph}
+\item{palette}{Vector of fill colours in taxon order, with an extra colour for "Other"
+if needed. The default \code{\link[=distinct_palette]{distinct_palette()}} adds light grey for "Other".
+To assign colours by taxon name, supply a named vector. Use \code{\link[=tax_palette]{tax_palette()}}
+to create one from your data and reuse it across plots. The colour for
+"Other" must be named to match \code{other_name}. For the default label, use
+\code{add = c(Other = "lightgrey")} in \code{tax_palette()}.}
 
-\item{max_taxa}{maximum distinct taxa groups to show
-(only really useful for limiting complexity of interactive plots
-e.g. within ord_explore)}
+\item{tax_transform_for_ordering}{Transformation applied before ordering samples by similarity.
+The default \code{"identity"} leaves abundances unchanged. See \code{\link[=tax_transform]{tax_transform()}}.}
 
-\item{other_name}{name for other taxa after N}
+\item{tax_transform_for_plot}{Transformation used to set bar heights. The default \code{"compositional"}
+shows relative abundances within each sample. Use \code{"identity"} to plot
+the supplied abundances directly.}
 
-\item{x}{name of variable to use as x aesthetic:
-it probably only makes sense to change this when also using facets
-(check only one sample is represented per bar!)}
+\item{seriate_method}{Method used to order samples by similarity. The default \code{"OLO_ward"}
+uses Ward's hierarchical clustering with optimal leaf ordering.
+See \code{\link[=ps_seriate]{ps_seriate()}}.}
 
-\item{counts_warn}{should a warning be issued if counts are unavailable?
-TRUE, FALSE, or "error" (passed to ps_get)}
+\item{keep_all_vars}{Keep all sample variables in the plot data for later customisation.
+Set to \code{FALSE} to keep only those used by the plot, which can speed up
+plotting large datasets.}
 
-\item{...}{extra arguments passed to facet_wrap() (if facet_by is not NA)}
+\item{interactive}{Set to \code{TRUE} to add taxon tooltips for use with \code{\link[ggiraph:girafe]{ggiraph::girafe()}}.}
+
+\item{max_taxa}{Positive integer. When \code{merge_other = FALSE}, this limits the number of
+segments per bar and must exceed \code{n_taxa} to leave room for "Other".
+Taxa beyond the limit are combined into the last segment.}
+
+\item{other_name}{Label for taxa outside the first \code{n_taxa}. Defaults to \code{"Other"}.}
+
+\item{x}{Variable that positions bars on the x-axis. The default \code{"SAMPLE"}
+gives each sample its own bar. To show time points within facets,
+for example, use \code{x = "timepoint"} and \code{facet_by = "subject"}.
+If \code{x} names a factor, its levels set the bar order.
+Check that each x value identifies just one sample per panel.}
+
+\item{counts_warn}{If counts are unavailable when sorting taxa, warn (\code{TRUE}, default),
+continue silently (\code{FALSE}) or stop (\code{"error"}). See \code{\link[=ps_get]{ps_get()}}.}
+
+\item{...}{Additional arguments passed to \code{\link[ggplot2:facet_wrap]{ggplot2::facet_wrap()}} when using
+\code{facet_by}, e.g. \code{ncol = 2}. Facets use free scales. For fixed scales,
+omit \code{facet_by} and add \code{\link[ggplot2:facet_wrap]{ggplot2::facet_wrap()}} to the plot.}
 }
 \value{
-ggplot or list of harmonised ggplots
+A ggplot object, or a named list of ggplot objects if \code{group_by}
+is supplied. Each list element is named after its group. Use
+\code{\link[patchwork:wrap_plots]{patchwork::wrap_plots()}} to arrange the plots together.
 }
 \description{
-Stacked barplots showing composition of phyloseq samples for a specified number of coloured taxa.
-Normally your phyloseq object should contain counts data,
-as by default \code{comp_barplot()} performs the "compositional" taxa transformation for you,
-and requires count input for some sample_order methods!
+Visualise the relative abundances of microbial taxa across samples at a
+chosen taxonomic rank.
+\itemize{
+\item Highlight the most abundant taxa or select taxa of interest.
+\item Order samples by similarity or sample metadata.
+\item Customise taxon colours, sample labels and bar outlines.
+\item Compare groups using facets or separate plots with consistent taxon colours.
+}
 }
 \details{
-\itemize{
-\item sample_order: Either specify a list of sample names to order manually, or the bars/samples can/will be sorted by similarity, according to a specified distance measure (default 'bray'-curtis),
-\item seriate_method specifies a seriation/ordering algorithm (default Ward hierarchical clustering with optimal leaf ordering, see seriation::list_seriation_methods())
-\item group_by: You can group the samples on distinct plots by levels of a variable in the phyloseq object. The list of ggplots produced can be arranged flexibly with the patchwork package functions. If you want to group by several variables you can create an interaction variable with interaction(var1, var2) in the phyloseq sample_data BEFORE using comp_barplot.
-\item facet_by can allow faceting of your plot(s) by a grouping variable. Using this approach is less flexible than using group_by but means you don't have to arrange a list of plots yourself like with the group_by argument. Using facet_by is equivalent to adding a call to facet_wrap(facets = facet_by, scales = "free") to your plot(s). Calling facet_wrap() yourself is itself a more flexible option as you can add other arguments like the number of rows etc. However you must use keep_all_vars = TRUE if you will add faceting manually.
-\item bar_width: No gaps between bars, unless you want them (decrease width argument to add gaps between bars).
-\item bar_outline_colour: Bar outlines default to "grey5" for almost black outlines. Use NA if you don't want outlines.
-\item merge_other: controls whether bar outlines can be drawn around individual (lower abundance) taxa that are grouped in "other" category. If you want to see the diversity of taxa in "other" use merge_taxa = FALSE, or use TRUE if you prefer the cleaner merged look
-\item palette: Default colouring is consistent across multiple plots if created with the group_by argument, and the defaults scheme retains the colouring of the most abundant taxa irrespective of n_taxa
-}
+\strong{Taxon selection across groups}
+
+Taxa are aggregated at \code{tax_level} and ranked across all samples before
+splitting into groups. A taxon that is abundant in just one group may
+therefore appear in "Other". To highlight it, include it among the
+first \code{n_taxa} names in a custom \code{tax_order} vector.
+
+\strong{Effect of merging taxa on sample ordering}
+
+By default, Bray–Curtis dissimilarities are calculated after merging
+taxa into "Other". Changing \code{n_taxa} can therefore change the sample
+order. Use \code{order_with_all_taxa = TRUE} to calculate dissimilarities
+using all taxa at \code{tax_level}.
+
+\strong{Transformations for ordering and plotting}
+
+By default, \code{comp_barplot()} orders samples using the supplied counts,
+then converts them to relative abundances for plotting. Differences in
+sequencing depth can therefore influence the sample order. To use relative
+abundances for ordering too, set \code{tax_transform_for_ordering = "compositional"}.
+
+\strong{Grouping and faceting}
+
+Both \code{group_by} and \code{facet_by} keep taxon colours consistent across groups.
+With \code{group_by}, samples are ordered by similarity within each group.
+With \code{facet_by}, samples are ordered together before the plot is split
+into panels. Use both to split each group's plot into panels.
 }
 \examples{
 library(ggplot2)
 data(dietswap, package = "microbiome")
+baseline <- ps_filter(dietswap, timepoint == 1)
 
-# illustrative simple customised example
-dietswap \%>\%
-  ps_filter(timepoint == 1) \%>\%
-  comp_barplot(
-    tax_level = "Family", n_taxa = 8,
-    bar_outline_colour = NA,
-    sample_order = "bray",
-    bar_width = 0.7,
-    taxon_renamer = toupper
-  ) + coord_flip()
+# Plot the eight most abundant families
+comp_barplot(baseline, tax_level = "Family", label = NULL)
 
-# change colour palette with the distinct_palette() function
-# remember to set the number of colours to the same as n_taxa argument!
-dietswap \%>\%
-  ps_filter(timepoint == 1) \%>\%
-  comp_barplot(
-    tax_level = "Family", n_taxa = 8,
-    bar_outline_colour = NA,
-    sample_order = "bray",
-    bar_width = 0.7,
-    palette = distinct_palette(8, pal = "kelly"),
-    taxon_renamer = toupper
-  ) + coord_flip()
+# Customise the colours and turn the bars sideways
+aam <- ps_filter(baseline, nationality == "AAM")
+comp_barplot(
+  aam, tax_level = "Family", n_taxa = 3,
+  palette = distinct_palette(3, pal = "kelly"), taxon_renamer = toupper,
+  order_with_all_taxa = TRUE, bar_outline_colour = "white"
+) + coord_flip()
 
-# Order samples by the value of one of more sample_data variables.
-# Use ps_arrange and set sample_order = "default" in comp_barplot.
-# ps_mutate is also used here to create an informative variable for axis labelling
-dietswap \%>\%
-  ps_mutate(subject_timepoint = interaction(subject, timepoint)) \%>\%
-  ps_filter(nationality == "AAM", group == "DI", sex == "female") \%>\%
-  ps_arrange(desc(subject), desc(timepoint)) \%>\%
-  comp_barplot(
-    tax_level = "Genus", n_taxa = 12,
-    sample_order = "default",
-    bar_width = 0.7,
-    bar_outline_colour = "black",
-    order_with_all_taxa = TRUE,
-    label = "subject_timepoint"
-  ) + coord_flip()
+# Show individual families within "Other" while keeping the same sample order
+comp_barplot(
+  aam, tax_level = "Family", n_taxa = 3,
+  palette = distinct_palette(3, pal = "kelly"), taxon_renamer = toupper,
+  order_with_all_taxa = TRUE, bar_outline_colour = "white",
+  merge_other = FALSE
+) + coord_flip()
 
-# Order taxa differently:
-# By default, taxa are ordered by total sum across all samples
-# You can set a different function for calculating the order, e.g. median
-dietswap \%>\%
-  ps_filter(timepoint == 1) \%>\%
-  comp_barplot(tax_level = "Genus", tax_order = median) +
-  coord_flip()
-
-# Or you can set the taxa order up front, with tax_sort() and use it as is
-dietswap \%>\%
-  ps_filter(timepoint == 1) \%>\%
-  tax_sort(at = "Genus", by = sum) \%>\%
-  comp_barplot(tax_level = "Genus", tax_order = "asis") +
-  coord_flip()
-
-# how many taxa are in those light grey "other" bars?
-# set merge_other to find out (& remember to set a bar_outline_colour)
-dietswap \%>\%
-  ps_filter(timepoint == 1) \%>\%
-  comp_barplot(
-    tax_level = "Genus", n_taxa = 12, merge_other = FALSE, bar_outline_colour = "grey50",
-  ) +
-  coord_flip()
-
-
-# Often to compare groups, average compositions are presented
-p1 <- phyloseq::merge_samples(dietswap, group = "group") \%>\%
-  comp_barplot(
-    tax_level = "Genus", n_taxa = 12,
-    sample_order = c("ED", "HE", "DI"),
-    bar_width = 0.8
-  ) +
-  coord_flip() + labs(x = NULL, y = NULL)
-p1
-
-# However that "group-averaging" approach hides a lot of within-group variation
-p2 <- comp_barplot(dietswap,
-  tax_level = "Genus", n_taxa = 12, group_by = "group",
-  sample_order = "euclidean", bar_outline_colour = NA
-) \%>\%
-  patchwork::wrap_plots(nrow = 3, guides = "collect") &
-  coord_flip() & labs(x = NULL, y = NULL) &
-  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
-p2
-
-# Only from p2 you can see that the apparently higher average relative abundance
-# of Oscillospira in group DI is probably driven largely by a subgroup
-# of DI samples with relatively high Oscillospira.
-
-# make a list of 2 harmonised composition plots (grouped by sex)
-p <- comp_barplot(dietswap,
-  n_taxa = 15, tax_level = "Genus",
-  bar_outline_colour = "black", merge_other = TRUE,
-  sample_order = "aitchison", group_by = "sex"
+# Highlight two families and group the rest as "Other"
+comp_barplot(
+  baseline, tax_level = "Family", n_taxa = 2, label = NULL,
+  tax_order = c("Clostridium cluster XIVa", "Bacteroidetes")
 )
 
-# plot them side by side with patchwork package
-patch <- patchwork::wrap_plots(p, ncol = 2, guides = "collect")
-patch & coord_flip() # make bars in all plots horizontal (note: use & instead of +)
+# Order and label samples by subject and time point
+dietswap \%>\%
+  ps_filter(nationality == "AAM", group == "DI", sex == "female") \%>\%
+  ps_mutate(visit = interaction(subject, timepoint)) \%>\%
+  ps_arrange(subject, timepoint) \%>\%
+  comp_barplot(
+    tax_level = "Family", sample_order = "asis",
+    label = "visit", bar_width = 0.8
+  ) + coord_flip()
 
-# beautifying tweak #
-# modify one plot in place (flip the order of the samples in the 2nd plot)
-# notice that the scaling is for the x-axis
-# (that's because coord_flip is used afterwards when displaying the plots
-patch[[2]] <- patch[[2]] + scale_x_discrete(limits = rev)
-# Explainer: rev() function takes current limits and reverses them.
-# You could also pass a completely arbitrary order, naming all samples
+# Compare groups in a single plot
+comp_barplot(
+  baseline, tax_level = "Family", facet_by = "nationality",
+  label = NULL, bar_outline_colour = NA
+)
 
-# you can theme all plots with the & operator
-patch & coord_flip() &
-  theme(axis.text.y = element_text(size = 5), legend.text = element_text(size = 6))
-# See https://patchwork.data-imaginist.com/index.html
+# Order samples separately in each group using Aitchison distance
+plots <- comp_barplot(
+  baseline, tax_level = "Family", group_by = "nationality",
+  sample_order = "aitchison", label = NULL, bar_outline_colour = NA
+)
+patchwork::wrap_plots(plots, ncol = 1, guides = "collect")
+}
+\seealso{
+\href{https://david-barnett.github.io/microViz/articles/web-only/compositions.html}{Visualising compositions}
+covers custom palettes, sample ordering and comparing groups.
 }

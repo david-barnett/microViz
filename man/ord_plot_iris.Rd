@@ -56,23 +56,25 @@ and the other set of scores is left unscaled (from ?vegan::scores.cca)}
 \item{count_warn}{warn if count data are not available? i.e. phyloseq otu_table is not positive integers and psExtra counts slot is NULL}
 
 \item{...}{
-  Arguments passed on to \code{\link[=comp_barplot]{comp_barplot}}
+  Arguments passed on to \code{\link{comp_barplot}}
   \describe{
-    \item{\code{merge_other}}{if FALSE, taxa coloured/filled as "other" remain distinct,
-and so can have bar outlines drawn around them}
-    \item{\code{bar_width}}{default 1 avoids random gapping otherwise seen with many samples
-(set to less than 1 to introduce gaps between samples)}
-    \item{\code{bar_outline_colour}}{line colour separating taxa and samples (use NA for no outlines)}
-    \item{\code{bar_outline_width}}{width of line separating taxa and samples
-(for no outlines set bar_outline_colour = NA)}
-    \item{\code{tax_transform_for_plot}}{default "compositional" draws proportions of total counts per sample,
-but you could reasonably use another transformation,
-e.g. "identity", if you have truly quantitative microbiome profiling data}
-    \item{\code{interactive}}{creates plot suitable for use with ggiraph}
-    \item{\code{max_taxa}}{maximum distinct taxa groups to show
-(only really useful for limiting complexity of interactive plots
-e.g. within ord_explore)}
-    \item{\code{other_name}}{name for other taxa after N}
+    \item{\code{merge_other}}{Taxa beyond the first \code{n_taxa} share a fill colour and are labelled "Other".
+\itemize{
+\item \code{TRUE} (default) combines these taxa into a single segment per bar.
+\item \code{FALSE} draws them separately, allowing bar outlines to reveal the
+diversity of taxa within "Other".
+}}
+    \item{\code{bar_width}}{Width of each bar. Use a value below \code{1} to leave gaps between bars.}
+    \item{\code{bar_outline_colour}}{Colour of the lines separating taxa and samples. Use \code{NA} to remove outlines.}
+    \item{\code{bar_outline_width}}{Width of the lines separating taxa and samples.}
+    \item{\code{tax_transform_for_plot}}{Transformation used to set bar heights. The default \code{"compositional"}
+shows relative abundances within each sample. Use \code{"identity"} to plot
+the supplied abundances directly.}
+    \item{\code{interactive}}{Set to \code{TRUE} to add taxon tooltips for use with \code{\link[ggiraph:girafe]{ggiraph::girafe()}}.}
+    \item{\code{max_taxa}}{Positive integer. When \code{merge_other = FALSE}, this limits the number of
+segments per bar and must exceed \code{n_taxa} to leave room for "Other".
+Taxa beyond the limit are combined into the last segment.}
+    \item{\code{other_name}}{Label for taxa outside the first \code{n_taxa}. Defaults to \code{"Other"}.}
   }}
 }
 \value{
