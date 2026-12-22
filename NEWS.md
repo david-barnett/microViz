@@ -1,5 +1,8 @@
 # microViz 0.13.6
 
+- `comp_barplot()` now requires `max_taxa` to be greater than `n_taxa`.
+  With equal values and `merge_other = FALSE`, the plot could incorrectly
+  include the abundance of "Other" in the last named taxon.
 - Improved `comp_barplot()` documentation and examples, and revised the
   composition barplot vignette.
 

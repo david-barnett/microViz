@@ -15,10 +15,25 @@ test_that("comp_barplot throws correct errors", {
   )
   expect_error(
     object = comp_barplot(dietswap, tax_level = "Genus", max_taxa = 5),
-    regexp = "max_taxa must be a positive integer, and not lower than n_taxa"
+    regexp = "max_taxa must be a positive integer greater than n_taxa"
   )
 })
 
+test_that("max_taxa must leave room for Other after the named taxa", {
+  expect_error(
+    comp_barplot(
+      dietswap, tax_level = "Genus", n_taxa = 2, max_taxa = 2,
+      merge_other = FALSE, sample_order = "asis"
+    ),
+    "max_taxa must be a positive integer greater than n_taxa"
+  )
+
+  p <- comp_barplot(
+    dietswap, tax_level = "Genus", n_taxa = 2, max_taxa = 3,
+    merge_other = FALSE, sample_order = "asis"
+  )
+  expect_equal(levels(p$data$Genus), c(tax_top(dietswap, rank = "Genus", n = 2), "Other"))
+})
 
 # manual taxa ordering -------------------------------------------------------
 

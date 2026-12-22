@@ -93,7 +93,9 @@ Samples are ordered before the plot is split.}
 \item{palette}{Vector of fill colours in taxon order, with an extra colour for "Other"
 if needed. The default \code{\link[=distinct_palette]{distinct_palette()}} adds light grey for "Other".
 To assign colours by taxon name, supply a named vector. Use \code{\link[=tax_palette]{tax_palette()}}
-to create one from your data and reuse it across plots.}
+to create one from your data and reuse it across plots. The colour for
+"Other" must be named to match \code{other_name}. For the default label, use
+\code{add = c(Other = "lightgrey")} in \code{tax_palette()}.}
 
 \item{tax_transform_for_ordering}{Transformation applied before ordering samples by similarity.
 The default \code{"identity"} leaves abundances unchanged. See \code{\link[=tax_transform]{tax_transform()}}.}
@@ -114,7 +116,7 @@ plotting large datasets.}
 
 \item{max_taxa}{Maximum number of segments per bar when \code{merge_other = FALSE}.
 Taxa beyond the limit are combined into the last segment.
-Use a value of at least \code{n_taxa}.}
+Must be greater than \code{n_taxa} to leave room for "Other".}
 
 \item{other_name}{Label for taxa outside the first \code{n_taxa}. Defaults to \code{"Other"}.}
 

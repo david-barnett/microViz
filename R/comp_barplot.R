@@ -96,7 +96,9 @@
 #' Vector of fill colours in taxon order, with an extra colour for "Other"
 #' if needed. The default [distinct_palette()] adds light grey for "Other".
 #' To assign colours by taxon name, supply a named vector. Use [tax_palette()]
-#' to create one from your data and reuse it across plots.
+#' to create one from your data and reuse it across plots. The colour for
+#' "Other" must be named to match `other_name`. For the default label, use
+#' `add = c(Other = "lightgrey")` in `tax_palette()`.
 #' @param tax_transform_for_ordering
 #' Transformation applied before ordering samples by similarity.
 #' The default `"identity"` leaves abundances unchanged. See [tax_transform()].
@@ -117,7 +119,7 @@
 #' @param max_taxa
 #' Maximum number of segments per bar when `merge_other = FALSE`.
 #' Taxa beyond the limit are combined into the last segment.
-#' Use a value of at least `n_taxa`.
+#' Must be greater than `n_taxa` to leave room for "Other".
 #' @param other_name
 #' Label for taxa outside the first `n_taxa`. Defaults to `"Other"`.
 #' @param ...
@@ -228,8 +230,8 @@ comp_barplot <- function(ps,
   if (!rlang::is_scalar_integerish(n_taxa) || n_taxa < 1) {
     stop("n_taxa must be a positive integer")
   }
-  if (!rlang::is_scalar_integerish(max_taxa) || max_taxa < n_taxa) {
-    stop("max_taxa must be a positive integer, and not lower than n_taxa")
+  if (!rlang::is_scalar_integerish(max_taxa) || max_taxa <= n_taxa) {
+    stop("max_taxa must be a positive integer greater than n_taxa")
   }
   if (!rlang::is_character(sample_order)) {
     stop("sample_order must be character")

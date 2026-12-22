@@ -73,7 +73,7 @@ the supplied abundances directly.}
     \item{\code{interactive}}{Set to \code{TRUE} to add taxon tooltips for use with \code{\link[ggiraph:girafe]{ggiraph::girafe()}}.}
     \item{\code{max_taxa}}{Maximum number of segments per bar when \code{merge_other = FALSE}.
 Taxa beyond the limit are combined into the last segment.
-Use a value of at least \code{n_taxa}.}
+Must be greater than \code{n_taxa} to leave room for "Other".}
     \item{\code{other_name}}{Label for taxa outside the first \code{n_taxa}. Defaults to \code{"Other"}.}
   }}
 }
